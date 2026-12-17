@@ -1,0 +1,26 @@
+{
+    "id": "nectarLink",
+    "name": "NectarLink",
+    "capabilities": [
+        "daemon",
+        "dankbar-widget"
+    ],
+    "category": "productivity",
+    "repo": "https://github.com/Dimariqe/nectarlink-dux",
+    "author": "Dimariqe",
+    "description": "Android phone sync and control through the NectarLink desktop app: notifications, messages, calls, photos, file and clipboard sharing, and phone controls",
+    "dependencies": [
+        "nectarlink-desktop",
+        "xdg-open",
+        "python3",
+        "python-gobject",
+        "libportal"
+    ],
+    "compositors": [
+        "any"
+    ],
+    "distro": [
+        "any"
+    ],
+    "screenshot": "https://raw.githubusercontent.com/Dimariqe/nectarlink-dux/main/assets/screenshots/home.png"
+}

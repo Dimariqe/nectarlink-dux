@@ -1,0 +1,483 @@
+{
+  "setup": {
+    "title": "NectarLink に接続",
+    "intro": "このプラグインは NectarLink デスクトップアプリに接続します。スマートフォンのすべての操作にはローカル API レベル 2 が必要です。",
+    "install": "1. リリースページから Linux 用パッケージを選び、NectarLink をインストールして起動します。",
+    "api": "2. アプリの設定で Local automation API（ローカル自動化 API）を有効にします。",
+    "pair": "3. NectarLink でスマートフォンを追加し、両方のデバイスでペアリングを承認します。",
+    "instructions": "Linux 用パッケージ",
+    "open": "アプリを開く",
+    "check": "接続を確認",
+    "credentials_missing": "接続はまだ設定されていません。アプリを起動して API を有効にしてください。すでに有効な場合は、ユーザープロファイルとファイルのアクセス権を確認してください。",
+    "credentials_invalid": "接続設定を正しく読み取れませんでした。アプリとプロファイルを確認してください。プロファイルを削除したり、他人のトークンをコピーしたりしないでください。",
+    "loopback_proxy": "プロキシ経由でのローカル API への接続がブロックされました。",
+    "api_unavailable": "アプリに接続できません。起動しているか確認してから、もう一度接続を確認してください。",
+    "unauthorized": "アプリが認証を拒否しました。両方のプログラムが同じユーザー・同じプロファイルで実行されていることを確認してから、もう一度確認してください。",
+    "auth_changed": "接続設定が変更されました。新しい接続を確認しています。保留中だった操作を再試行する前に、スマートフォンを確認してください。",
+    "no_devices": "アプリには接続しましたが、スマートフォンが見つかりません。NectarLink でスマートフォンを追加または確認してください。",
+    "unsupported": "この機能には、ローカル API レベル 2 に対応した公式の NectarLink デスクトップ版が必要です。",
+    "invalid_response": "アプリから互換性のない応答が返されました。実行中の NectarLink のビルドを確認してください。",
+    "permission": "アプリがアクセスを拒否しました。機能の権限と設定を確認してください。この応答だけでは原因を特定できません。",
+    "timeout": "接続の確認がタイムアウトしました。アプリが起動しているか確認してから、もう一度確認してください。"
+  },
+  "settings": {
+    "apps_display": "アプリ：グリッド表示",
+    "apps_icons": "アイコンのみ",
+    "apps_icons_text": "アイコンと名前",
+    "panel_controls": "ポップアップ：スマートフォンの操作",
+    "panel_notifications": "ポップアップ：スマートフォンの通知",
+    "panel_timeline": "ポップアップ：スマートフォンのタイムライン",
+    "panel_navigation": "ポップアップ：左側のナビゲーション",
+    "show_percentage": "バー：バッテリー残量（%）を表示",
+    "show_charging": "バー：充電インジケーターを表示",
+    "show_name": "バー：スマートフォン名を表示",
+    "hide_offline": "バー：未接続時にウィジェットを隠す",
+    "panel_battery": "ポップアップ：バッテリーカード",
+    "panel_actions": "ポップアップ：アクションカード",
+    "executable": "NectarLink の実行ファイル（空欄：PATH から検索）"
+  },
+  "common": {
+    "disconnected": "スマートフォン未接続",
+    "phone_offline": "スマートフォンはオフラインです",
+    "no_connection": "NectarLink に接続されていません",
+    "connect_phone": "先にスマートフォンを接続してください",
+    "phone": "スマートフォン",
+    "settings": "プラグイン設定",
+    "open_app": "NectarLink を開く",
+    "releases_help": "NectarLink の公式リリースページを開く",
+    "refresh": "更新",
+    "refresh_page": "セクションを更新",
+    "previous_page": "前のページ",
+    "next_page": "次のページ",
+    "back": "← 戻る",
+    "back_to_list": "一覧に戻る",
+    "cancel": "キャンセル",
+    "send": "送信",
+    "sending": "送信中…",
+    "starting": "起動中…",
+    "clear": "クリア",
+    "search": "検索",
+    "silent": "サイレント",
+    "all": "すべて",
+    "show_all": "すべて表示",
+    "last_known": "最終取得データ",
+    "no_items": "項目がありません",
+    "kib": "{size} KiB"
+  },
+  "battery": {
+    "power": "電源",
+    "charging": "充電中",
+    "discharging": "バッテリー駆動",
+    "time_to_full": "満充電まで",
+    "estimate_card": "満充電まで {estimate}",
+    "estimate_minutes": "約 {minutes} 分",
+    "estimate_hours": "約 {hours} 時間",
+    "estimate_hours_minutes": "約 {hours} 時間 {minutes} 分",
+    "last_known": "最終取得時のバッテリー",
+    "unknown": "バッテリー不明",
+    "phone": "スマートフォンのバッテリー"
+  },
+  "connection": {
+    "lan": "ローカルネットワーク",
+    "relay": "リレー",
+    "connected": "接続済み",
+    "offline": "オフライン"
+  },
+  "pages": {
+    "home": "ホーム",
+    "messages": "メッセージ",
+    "calls": "通話",
+    "photos": "写真",
+    "apps": "アプリ",
+    "deck": "Deck",
+    "guide": "ガイド",
+    "messages_hint": "SMS と通知からのメッセージ",
+    "calls_hint": "通話履歴と発信",
+    "photos_hint": "アルバムと最近のメディア",
+    "apps_hint": "スマートフォンのアプリを別ウィンドウで開く",
+    "deck_hint": "NectarLink で設定したタイルを実行",
+    "guide_hint": "パネルの機能、設定、トラブルシューティング",
+    "messages_empty": "スマートフォンでメッセージが利用可能になると、ここに表示されます。",
+    "calls_empty": "表示する通話記録はありません。",
+    "photos_empty": "このアルバムに表示する写真はありません。",
+    "apps_empty": "表示するアプリはありません。別のキーワードで検索してください。",
+    "deck_empty": "NectarLink でタイルを追加すると、ここで使用できます。",
+    "no_phone": "スマートフォンが選択されていません",
+    "no_phone_hint": "NectarLink でスマートフォンをペアリングし、ホームで選択してください。",
+    "failed": "このセクションを読み込めませんでした",
+    "loading": "スマートフォンから読み込み中…",
+    "retry_hint": "接続と Android の権限を確認してください。再読み込みするには右上の「更新」を使用します。",
+    "loading_hint": "初回の読み込みには数秒かかる場合があります。他のセクションは左側から利用できます。"
+  },
+  "calls": {
+    "incoming": "着信",
+    "outgoing": "発信",
+    "missed": "不在着信",
+    "rejected": "拒否",
+    "ringing": "着信中",
+    "active": "通話中",
+    "call": "通話",
+    "history": "通話履歴",
+    "number": "電話番号",
+    "add_plus": "+ を入力",
+    "erase": "最後の文字を削除",
+    "number_hint": "数字、+、*、# と一般的な番号表記を使用できます。",
+    "permission_hint": "現在の権限では発信できません。",
+    "dial_hint": "「発信」を押すと、選択したスマートフォンで番号に発信します。",
+    "dial": "発信",
+    "new_call": "番号を入力して発信",
+    "answer": "応答",
+    "end": "通話を終了",
+    "duration": "{minutes} 分 {seconds} 秒"
+  },
+  "messages": {
+    "message": "メッセージ",
+    "you": "あなた",
+    "threads": "会話",
+    "loading_sms": "スマートフォンから SMS を読み込み中…",
+    "sms_not_loaded": "SMS を読み込めませんでした",
+    "local_chats_not_loaded": "ローカルチャットを読み込めませんでした",
+    "refresh_both": "会話一覧と開いている会話を更新",
+    "choose_thread": "メッセージ",
+    "choose_thread_title": "会話を選択",
+    "choose_thread_hint": "一覧から SMS または通知を開くか、新しい SMS を作成してください。",
+    "sms_source": "SMS",
+    "notification_source": "通知から",
+    "notification_short": "通知",
+    "reply_unavailable": "返信できません",
+    "threads_unavailable": "会話一覧を利用できません",
+    "refresh_threads": "会話を再読み込み",
+    "refresh_threads_hint": "一覧に戻ると、選択したスマートフォンから再読み込みします。",
+    "recipient": "宛先の電話番号",
+    "compose_hint": "宛先の番号を入力して SMS を作成し、「送信」を押してください。",
+    "draft": "メッセージ（下書きは保持されます）",
+    "back_to_threads": "会話一覧に戻る",
+    "new_sms": "新しい SMS",
+    "history_notice": "保存された通知のみで、会話の全履歴ではありません。"
+  },
+  "photos": {
+    "no_thumbnail": "サムネイルを受信できませんでした。元のファイルはダウンロードできます。",
+    "all_albums": "すべてのアルバム",
+    "download": "元のファイルをダウンロード"
+  },
+  "apps": {
+    "search": "アプリを検索",
+    "open_window": "アプリを別ウィンドウで開く"
+  },
+  "deck": {
+    "play_pause": "再生 / 一時停止",
+    "previous": "前のトラック",
+    "next": "次のトラック",
+    "volume_up": "音量を上げる",
+    "volume_down": "音量を下げる",
+    "main": "メイン"
+  },
+  "cache": {
+    "updating_badge": "更新中",
+    "saved_badge": "キャッシュ",
+    "refreshing": "バックグラウンドで更新中",
+    "refresh_failed": "更新に失敗しました。保存済みのデータを表示しています",
+    "saved": "保存済みのデータです。右のボタンで更新できます"
+  },
+  "home": {
+    "timeline": "タイムライン",
+    "open_timeline": "NectarLink でタイムラインを開く",
+    "event": "イベント",
+    "received": "スマートフォンから受信",
+    "sent": "スマートフォンへ送信",
+    "no_events": "最近のイベントはありません",
+    "events_failed": "イベントを読み込めませんでした",
+    "events_loading": "イベントを読み込み中…",
+    "select_recipient": "複数のスマートフォンがある場合は、アプリで送信先を選択してください",
+    "stop_screen": "画面を停止",
+    "screen": "画面",
+    "screen_caption": "スマートフォン → PC",
+    "screen_hint": "スマートフォン → PC：スマートフォンの画面ウィンドウを開く・閉じる",
+    "files": "ファイル",
+    "files_caption": "スマートフォンへ送信",
+    "files_hint": "送信するファイルを選択",
+    "files_target": "{name} にファイルを送信",
+    "files_fallback": "NectarLink でファイルと送信先を選択",
+    "files_choose_recipient": "送信先を選択",
+    "clipboard": "クリップボード",
+    "clipboard_caption": "クリップボードのテキストを共有",
+    "clipboard_hint": "クリップボードのテキストをスマートフォンへ送信",
+    "clipboard_target": "現在のクリップボードのテキストを {name} に送信",
+    "stop_ring": "呼び出しを停止",
+    "find_phone": "スマートフォンを探す",
+    "ring_caption": "デバイスを鳴らす",
+    "waiting": "スマートフォンを待機中",
+    "update_app": "NectarLink を更新してください",
+    "type_placeholder": "スマートフォンに入力するテキスト",
+    "stop_typing": "入力を停止",
+    "transport_only": "送信しました。下書きは保持されています。スマートフォンでの入力を確認してください。",
+    "camera": "カメラ",
+    "camera_caption": "写真を撮る",
+    "camera_hint": "NectarLink 経由でカメラを起動",
+    "stop_webcam": "カメラを停止",
+    "webcam": "Web カメラ",
+    "webcam_caption": "スマートフォンのカメラを使用",
+    "webcam_hint": "仮想カメラを開始・停止します。ドライバーはプラグインではインストールされません",
+    "typing": "テキスト入力",
+    "typing_caption": "この PC から入力",
+    "typing_hint": "選択したスマートフォンでテキスト入力を有効にする",
+    "typing_unavailable": "リモート入力を利用できません。Android で NectarLink → 設定 → 権限 → PC からの操作 → PC のマウスとキーボードを使用 を確認してください。",
+    "notifications": "通知 · {count}",
+    "no_notifications": "通知はありません",
+    "notifications_failed": "通知を読み込めませんでした",
+    "notifications_loading": "通知を読み込み中…",
+    "notifications_hint": "NectarLink アプリを開く",
+    "notification": "通知"
+  },
+  "controls": {
+    "sound_title": "スマートフォンのサウンド",
+    "dnd": "おやすみ",
+    "flashlight": "ライト",
+    "wifi": "Wi-Fi",
+    "bluetooth": "BT",
+    "hotspot": "テザリング",
+    "update_required": "新しい NectarLink のビルドが必要です",
+    "permission": "現在の Android の権限では利用できません",
+    "hotspot_hint": "オンまたはオフを選択してください。スマートフォンは状態を通知しません",
+    "unknown": "状態をまだ受信していません",
+    "wifi_off_hint": "スマートフォンの Wi-Fi をオフにします。接続が切れる場合があります。",
+    "on": "オン",
+    "off": "オフ",
+    "ring": "着信音",
+    "vibrate": "バイブ"
+  },
+  "sessions": {
+    "preparing": "準備中…",
+    "asking": "スマートフォンで許可してください",
+    "watching": "スマートフォンで視聴中",
+    "playing": "音声を再生中",
+    "enabled": "有効",
+    "pc_audio": "スマートフォンをスピーカーにする",
+    "pc_audio_short": "スピーカー",
+    "pc_audio_caption": "PC の音声 → スマートフォン",
+    "watch": "スマートフォンで視聴",
+    "watch_short": "スマートフォンで動画",
+    "watch_caption": "再生中の動画を再生",
+    "phone_audio": "スマートフォンの音声をこの PC で再生",
+    "phone_audio_short": "スマートフォンの音声",
+    "phone_audio_caption": "スマートフォンの音声 → PC",
+    "unavailable": "現在利用できません",
+    "watch_hint": "先に PC で動画を再生してください。スマートフォンで確認を求められる場合があります",
+    "control_hint": "NectarLink のセッションを操作"
+  },
+  "errors": {
+    "auth_changed": {
+      "title": "API 設定が変更されました",
+      "body": "新しい接続を確認しています。以前の応答は破棄されました。操作が届いている可能性があるため、再試行する前にスマートフォンを確認してください。"
+    },
+    "credentials_missing": {
+      "title": "API ファイルを利用できません",
+      "body": "拡張 API 対応の NectarLink を起動し、API を有効にしてください。すでに有効な場合は、プロファイルとファイルのアクセス権を確認してください。"
+    },
+    "credentials_invalid": {
+      "title": "API 設定が無効です",
+      "body": "API ファイルの検証に失敗しました。アプリとプロファイルを確認してください。プロファイルを削除したり、他人のトークンを使用したりしないでください。"
+    },
+    "api_unavailable": {
+      "title": "アプリに接続できません",
+      "body": "NectarLink が起動していて、ローカル API が有効になっているか確認してから更新してください。"
+    },
+    "unauthorized": {
+      "title": "認証が拒否されました",
+      "body": "アプリが同じユーザー・同じプロファイルで実行されているか確認してください。更新するとトークンを再読み込みします。"
+    },
+    "unsupported": {
+      "title": "API 機能を利用できません",
+      "body": "ローカル API レベル 2 に対応した公式の NectarLink デスクトップ版を使用してください。ヘルプボタンでリリースページが開きます。"
+    },
+    "invalid_response": {
+      "title": "予期しない API 応答",
+      "body": "応答の形式に互換性がありません。アプリのビルドを確認してください。無効な応答で保存済みのデータが置き換えられることはありません。"
+    },
+    "permission": {
+      "title": "機能へのアクセスが拒否されました",
+      "body": "NectarLink と Android の機能設定と権限を確認してください。HTTP 403 だけでは原因を特定できません。"
+    },
+    "private_api_disabled": {
+      "body": "PC 上の NectarLink のローカル API 設定で「通知とメッセージ」を有効にしてから、更新してください。"
+    },
+    "apps_elevated": {
+      "title": "ワイヤレスデバッグが必要です",
+      "body": "スマートフォンの NectarLink でワイヤレスデバッグ（Elevated モード）を設定してから、アプリ一覧を更新してください。"
+    },
+    "feature_toggle_disabled": {
+      "title": "このスマートフォンでは機能が無効です",
+      "body": "NectarLink の設定で、選択したスマートフォンに対してこの機能を許可してください。"
+    },
+    "feature_unsupported": {
+      "title": "サポートされていない機能です",
+      "body": "この機能は、このデバイスの組み合わせでは利用できません。"
+    },
+    "feature_update_phone": {
+      "title": "スマートフォンの NectarLink を更新してください",
+      "body": "スマートフォンに最新の NectarLink をインストールしてから、このページを更新してください。"
+    },
+    "feature_update_desktop": {
+      "title": "PC の NectarLink を更新してください",
+      "body": "コンピューターに最新の NectarLink をインストールしてから、このページを更新してください。"
+    },
+    "chat_unavailable": {
+      "title": "このチャットは利用できません",
+      "body": "チャットが削除されたか、NectarLink の通知設定で非表示になっています。他の会話は引き続き利用できます。"
+    },
+    "sms_denied": {
+      "title": "SMS へのアクセスが無効です",
+      "body": "スマートフォンの NectarLink で、SMS の権限とメッセージの設定を確認してください。"
+    },
+    "sms_unavailable": {
+      "body": "スマートフォンから SMS の一覧が返されませんでした。前回取得した完全な一覧があれば保持されます。"
+    },
+    "local_chats_unavailable": {
+      "body": "NectarLink がローカルチャットを読み取れませんでした。前回取得した完全な一覧があれば保持されます。"
+    },
+    "loopback_proxy": {
+      "title": "ローカル API 用のプロキシ",
+      "body": "Dux の環境変数 no_proxy に 127.0.0.1 を追加し、Dux を再起動してください。トークンはプロキシ経由では送信されません。"
+    },
+    "photo_details_unavailable": {
+      "title": "写真のプレビューまたはアルバムを利用できません",
+      "body": "写真の一覧は引き続き利用できます。更新すると、不足しているプレビューとアルバムを再取得します。"
+    },
+    "phone_offline": {
+      "title": "スマートフォンはオフラインです",
+      "body": "NectarLink でスマートフォンの接続と Android の権限を確認してください。保存済みのデータは古い可能性があります。"
+    },
+    "timeout": {
+      "title": "応答がタイムアウトしました",
+      "body": "接続を確認して更新してください。保留中の操作があった場合は、先にスマートフォンで結果を確認してください。自動では再試行されません。"
+    },
+    "request_failed": {
+      "title": "リクエストに失敗しました",
+      "body": "接続と機能の設定を確認してください。更新はデータを再読み込みするだけで、操作が自動で再試行されることはありません。"
+    }
+  },
+  "notifications": {
+    "auth_changed": "操作中に API 設定が変更されました。結果は不明です。再試行する前にスマートフォン/PC を確認してください。",
+    "absolute_path": "実行ファイルの絶対パスを指定するか、空欄のままにしてください",
+    "launch_failed": "NectarLink を起動できませんでした。パスと実行権限を確認してください。不足しているライブラリを調べるには、ターミナルから実行してください。",
+    "browser_failed": "ブラウザーを開けませんでした。リリースページ：{url}",
+    "action_timeout": "確認が得られませんでした。再試行する前にスマートフォン/PC を確認してください。自動では再試行されません。",
+    "transfer_accepted": "NectarLink が {name} へのリクエストを受け付けました。",
+    "transfer_cancelled": "何も送信されていません。選択したデバイスまたは接続が変更されたか、利用可能かどうかを確認できませんでした。",
+    "transfer_too_large": "何も送信されていません。クリップボードのテキストまたはファイル一覧がサイズ上限を超えています。",
+    "clipboard_failed": "NectarLink から現在のクリップボードを読み取れませんでした。何も送信されていません。",
+    "clipboard_empty": "PC の現在のクリップボードに共有できるテキストがありません。",
+    "picker_unavailable": "ファイル選択ダイアログを利用できません。ホームの「NectarLink を開く」から送信先を選択してください。更新するとファイル選択を再試行します。",
+    "picker_invalid": "何も送信されていません。UTF-8 のファイル名を持つ通常のローカルファイルを選択してください。",
+    "picker_timeout": "1 分以内にファイルが選択されなかったため、タイムアウトしました。何も送信されていません。",
+    "session_timeout": "セッション操作に応答がありません。状態を確認しています。",
+    "type_timeout": "送信が確認できませんでした。テキストは入力欄に残っています。自動では再試行されません。",
+    "toggle_timeout": "切り替えリクエストに応答がありません。状態を確認しています。",
+    "camera_timeout": "カメラのリクエストに応答がありません",
+    "ring_timeout": "応答がありません。スマートフォンの状態を確認しています。",
+    "action_failed": "操作を確認できませんでした。再試行する前にスマートフォン/PC を確認してください。",
+    "action_limit": "操作は送信されていません。NectarLink アプリを再起動して操作の上限をリセットしてください。",
+    "action_busy": "操作は送信されていません。NectarLink は別の操作を処理中です。",
+    "another_device": "別のスマートフォンがこのセッションを使用しています",
+    "nothing_playing": "先にコンピューターで動画を再生してください",
+    "unavailable": "現在の権限ではこの機能を利用できません",
+    "invalid_json": "プラグインと API 間のリクエスト形式エラー",
+    "invalid_session": "API がセッションの種類を認識できませんでした",
+    "no_device": "API からスマートフォンを利用できません",
+    "session_failed": "アプリがセッションを開始できませんでした",
+    "api_unavailable": "NectarLink のローカル API に接続できません",
+    "session_http": "セッションを変更できませんでした（HTTP {status}）",
+    "type_failed": "送信を確認できませんでした。テキストは保持されています。一部が届いている可能性があるため、再試行する前にスマートフォンを確認してください。",
+    "toggle_failed": "切り替えリクエストを確認できませんでした。スマートフォンの状態を確認しています。",
+    "camera_failed": "カメラを起動できませんでした",
+    "ring_failed": "スマートフォンがリクエストを受け付けませんでした"
+  },
+  "guide": {
+    "topics": "トピック",
+    "panel": "パネル",
+    "sections": "セクション",
+    "help": "ヘルプ",
+    "cache": "キャッシュ",
+    "compatibility": "互換性",
+    "widget": {
+      "title": "バーのウィジェット",
+      "body": "Dux のバーにある NectarLink をクリックすると、このパネルが開きます。左側のアイコンでセクションを切り替えます。"
+    },
+    "home": {
+      "title": "ホーム — クイックアクション",
+      "body": "左の列にはスマートフォン、ショートカット、操作ボタンがあります。右側には通知と最近のアクティビティがまとめて表示されます。"
+    },
+    "settings": {
+      "title": "カスタマイズ",
+      "body": "左下の歯車からプラグイン設定を開けます。バッテリー、デバイス名、オフライン時の表示、ホームのセクションを設定できます。"
+    },
+    "device": {
+      "title": "スマートフォンの選択",
+      "body": "ホームでオンラインのデバイスを選択します。API レベル 2 では、ファイルとクリップボードのテキストはそのデバイスに送信されます。古い Desktop 版では、クイック共有にはペアリング済みのデバイスが 1 台だけである必要があります。"
+    },
+    "messages": {
+      "title": "SMS と通知",
+      "body": "左側で会話を選ぶか、SMS を作成します。「送信」は現在の会話または入力した宛先番号に対して行われます。下書きはクリアするかプラグインを再読み込みするまで保持されます。"
+    },
+    "calls": {
+      "title": "通話履歴と発信",
+      "body": "最近の通話を選ぶと番号が入力欄にコピーされます。どちらのキーボードからでも入力できます。発信するのは「発信」ボタンだけです。"
+    },
+    "photos": {
+      "title": "写真とアプリ",
+      "body": "アルバムを選び、サムネイルを開いて元のファイルをダウンロードします。アプリはクリックで起動します。グリッドのレイアウトはプラグイン設定で選べます。"
+    },
+    "deck": {
+      "title": "Deck とページ",
+      "body": "Deck では設定済みのタイルをクリックで実行します。他のセクションでは矢印でページを切り替え、上部の「更新」で現在の表示を再読み込みします。"
+    },
+    "connection": {
+      "title": "接続がない、または操作が無効",
+      "body": "NectarLink を起動してローカル API を有効にします。ネットワーク、Android の権限、デバイスの機能スイッチを確認してから更新してください。"
+    },
+    "history": {
+      "title": "チャット履歴がない",
+      "body": "チャットには保存された通知が表示され、メッセンジャーの完全な履歴ではありません。返信にはアクティブな通知が必要です。SMS にはスマートフォンで別途権限が必要です。"
+    },
+    "unconfirmed": {
+      "title": "操作が確認できない",
+      "body": "まずスマートフォン/PC を確認してください。リクエストが届いている可能性があります。プラグインが自動で再送したり、未確認の下書きを消去したりすることはありません。画面と Web カメラには Android の権限が必要です。"
+    },
+    "preview": {
+      "title": "写真のサムネイルがない",
+      "body": "写真がサムネイルなしで表示されることがあります。ファイルが必要な場合は、タイルを開いて「元のファイルをダウンロード」を使用してください。"
+    },
+    "navigation": {
+      "title": "セクションに戻るとき",
+      "body": "検索、ページ、会話、アルバムはスマートフォンごとに記憶されます。キャッシュに残っている間は、保存済みの内容がすぐに表示されます。"
+    },
+    "refresh": {
+      "title": "空白にならない更新",
+      "body": "更新アイコンはバックグラウンドでの読み込み、時計アイコンは保存済みのデータを示します。更新に失敗しても表示は維持されます。接続中は右側のボタンで強制的に再読み込みできます。"
+    },
+    "reload": {
+      "title": "データが再読み込みされるとき",
+      "body": "容量に上限のあるキャッシュはメモリ上にのみ保持されます。再起動、認証の変更、エントリの削除後は再読み込みが必要です。操作が再実行されることはありません。"
+    },
+    "search": {
+      "title": "アプリの検索",
+      "body": "Enter キーまたは「検索」で検索語を適用します。新しい検索は最初のページから始まります。すべてのアプリを表示するには、検索語をクリアしてもう一度検索してください。"
+    },
+    "api": {
+      "title": "ローカル API レベル 2",
+      "body": "スマートフォンのすべての操作には、ローカル API レベル 2 に対応した公式の NectarLink デスクトップ版が必要です。古いビルドでも基本的なデバイス情報は表示されます。"
+    },
+    "niri": {
+      "title": "Niri：Nectar Island",
+      "body": "Niri では、NectarLink は空の Island を非表示にしてクリックを妨げないようにします。位置を固定する方法は、Niri と Dux の公式ガイドを参照してください。"
+    },
+    "checks": {
+      "title": "まず確認すること",
+      "body": "アプリが起動しているか、API が有効か、スマートフォンが接続されているか、権限が付与されているかを確認します。必要に応じて実行ファイルの絶対パスを設定してください。プロファイルとトークンは他人に公開しないでください。"
+    },
+    "theme": {
+      "title": "テーマと色",
+      "body": "パネルは Dux のライトテーマとダークテーマに従います。配色は Dux で変更してください。プラグインには独自の色設定はありません。"
+    }
+  }
+}

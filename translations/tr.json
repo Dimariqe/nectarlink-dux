@@ -1,0 +1,483 @@
+{
+  "setup": {
+    "title": "NectarLink'i bağlayın",
+    "intro": "Eklenti, NectarLink masaüstü uygulamasına bağlanır. Tüm telefon denetimleri için yerel API düzey 2 gerekir.",
+    "install": "1. Sürüm sayfasından bir Linux paketi seçin, ardından NectarLink'i kurup başlatın.",
+    "api": "2. Uygulamanın ayarlarında Local automation API'yi (yerel otomasyon API'si) etkinleştirin.",
+    "pair": "3. Telefonunuzu NectarLink'e ekleyin ve eşleştirmeyi her iki cihazda da onaylayın.",
+    "instructions": "Linux paketleri",
+    "open": "Uygulamayı aç",
+    "check": "Bağlantıyı denetle",
+    "credentials_missing": "Bağlantı henüz yapılandırılmadı. Uygulamayı başlatın ve API'sini etkinleştirin. Zaten etkinse kullanıcı profilini ve dosya izinlerini denetleyin.",
+    "credentials_invalid": "Bağlantı ayarları doğru okunamadı. Uygulamayı ve profili denetleyin; profilinizi silmeyin ve başkasının belirtecini kopyalamayın.",
+    "loopback_proxy": "Yerel API'ye vekil sunucu üzerinden yapılan bağlantı engellendi.",
+    "api_unavailable": "Uygulamaya ulaşılamıyor. Çalıştığından emin olun, ardından bağlantıyı yeniden denetleyin.",
+    "unauthorized": "Uygulama yetkilendirmeyi reddetti. Her iki programın da aynı kullanıcıyla ve aynı profille çalıştığından emin olun, ardından yeniden denetleyin.",
+    "auth_changed": "Bağlantı ayarları değişti. Yeni bağlantı denetleniyor; daha önce bekleyen bir işlemi yeniden denemeden önce telefonu kontrol edin.",
+    "no_devices": "Uygulamaya bağlanıldı ancak hiç telefon döndürülmedi. Telefonunuzu NectarLink'e ekleyin veya denetleyin.",
+    "unsupported": "Bu özellik, yerel API düzey 2 içeren resmî bir NectarLink masaüstü sürümü gerektirir.",
+    "invalid_response": "Uygulama uyumsuz bir yanıt döndürdü. Çalışan NectarLink sürümünü denetleyin.",
+    "permission": "Uygulama erişimi reddetti. Özellik izinlerini ve ayarlarını denetleyin; bu yanıt tek başına nedeni belirtmez.",
+    "timeout": "Bağlantı denetimi zaman aşımına uğradı. Uygulamanın çalıştığından emin olun, ardından yeniden denetleyin."
+  },
+  "settings": {
+    "apps_display": "Uygulamalar: ızgara görünümü",
+    "apps_icons": "Yalnızca simgeler",
+    "apps_icons_text": "Simgeler ve adlar",
+    "panel_controls": "Açılır pencere: telefon denetimleri",
+    "panel_notifications": "Açılır pencere: telefon bildirimleri",
+    "panel_timeline": "Açılır pencere: telefon zaman çizelgesi",
+    "panel_navigation": "Açılır pencere: sol gezinme",
+    "show_percentage": "Çubuk: pil yüzdesini göster",
+    "show_charging": "Çubuk: şarj göstergesini göster",
+    "show_name": "Çubuk: telefon adını göster",
+    "hide_offline": "Çubuk: bağlantı yokken bileşeni gizle",
+    "panel_battery": "Açılır pencere: pil kartı",
+    "panel_actions": "Açılır pencere: işlem kartları",
+    "executable": "NectarLink yürütülebilir dosyası (boş: PATH içinde ara)"
+  },
+  "common": {
+    "disconnected": "Telefon bağlı değil",
+    "phone_offline": "Telefon çevrim dışı",
+    "no_connection": "NectarLink ile bağlantı yok",
+    "connect_phone": "Önce bir telefon bağlayın",
+    "phone": "Telefon",
+    "settings": "Eklenti ayarları",
+    "open_app": "NectarLink'i aç",
+    "releases_help": "Resmî NectarLink sürüm sayfasını aç",
+    "refresh": "Yenile",
+    "refresh_page": "Bölümü yenile",
+    "previous_page": "Önceki sayfa",
+    "next_page": "Sonraki sayfa",
+    "back": "← Geri",
+    "back_to_list": "Listeye dön",
+    "cancel": "İptal",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "starting": "Başlatılıyor…",
+    "clear": "Temizle",
+    "search": "Ara",
+    "silent": "Sessiz",
+    "all": "Tümü",
+    "show_all": "Tümünü göster",
+    "last_known": "Son bilinen",
+    "no_items": "Öğe yok",
+    "kib": "{size} KiB"
+  },
+  "battery": {
+    "power": "Güç",
+    "charging": "Şarj oluyor",
+    "discharging": "Pilde",
+    "time_to_full": "Dolmasına kalan süre",
+    "estimate_card": "Dolmasına {estimate}",
+    "estimate_minutes": "≈ {minutes} dk",
+    "estimate_hours": "≈ {hours} sa",
+    "estimate_hours_minutes": "≈ {hours} sa {minutes} dk",
+    "last_known": "Son bilinen pil düzeyi",
+    "unknown": "Pil durumu bilinmiyor",
+    "phone": "Telefon pili"
+  },
+  "connection": {
+    "lan": "Yerel ağ",
+    "relay": "Aktarıcı",
+    "connected": "Bağlı",
+    "offline": "Çevrim dışı"
+  },
+  "pages": {
+    "home": "Ana sayfa",
+    "messages": "Mesajlar",
+    "calls": "Aramalar",
+    "photos": "Fotoğraflar",
+    "apps": "Uygulamalar",
+    "deck": "Deck",
+    "guide": "Kılavuz",
+    "messages_hint": "SMS'ler ve bildirimlerden gelen mesajlar",
+    "calls_hint": "Arama geçmişi ve numara çevirme",
+    "photos_hint": "Albümler ve son medya",
+    "apps_hint": "Telefon uygulamalarını ayrı pencerelerde açın",
+    "deck_hint": "NectarLink'te yapılandırılan kutucukları çalıştırın",
+    "guide_hint": "Panel özellikleri, kurulum ve sorun giderme",
+    "messages_empty": "Mesajlar telefonda kullanılabilir olduğunda burada görünecek.",
+    "calls_empty": "Görüntülenecek arama kaydı yok.",
+    "photos_empty": "Bu albümde görüntülenecek fotoğraf yok.",
+    "apps_empty": "Görüntülenecek uygulama yok. Farklı bir arama deneyin.",
+    "deck_empty": "Burada kullanmak için NectarLink'te kutucuk ekleyin.",
+    "no_phone": "Telefon seçilmedi",
+    "no_phone_hint": "NectarLink'te bir telefon eşleştirin ve Ana sayfada seçin.",
+    "failed": "Bu bölüm yüklenemedi",
+    "loading": "Telefondan yükleniyor…",
+    "retry_hint": "Bağlantıyı ve Android izinlerini denetleyin. Yeniden okumak için sağ üstteki Yenile'yi kullanın.",
+    "loading_hint": "İlk okuma birkaç saniye sürebilir. Diğer bölümlere soldan erişebilirsiniz."
+  },
+  "calls": {
+    "incoming": "Gelen",
+    "outgoing": "Giden",
+    "missed": "Cevapsız",
+    "rejected": "Reddedilen",
+    "ringing": "Gelen arama",
+    "active": "Görüşmede",
+    "call": "Arama",
+    "history": "Arama geçmişi",
+    "number": "Telefon numarası",
+    "add_plus": "+ ekle",
+    "erase": "Son karakteri sil",
+    "number_hint": "Rakamları, +, * veya # işaretlerini ve standart numara biçimini kullanın.",
+    "permission_hint": "Mevcut izinlerle numara çevirme kullanılamıyor.",
+    "dial_hint": "Ara düğmesi numarayı seçili telefonda çevirir.",
+    "dial": "Ara",
+    "new_call": "Numara çevir",
+    "answer": "Yanıtla",
+    "end": "Aramayı sonlandır",
+    "duration": "{minutes} dk {seconds} sn"
+  },
+  "messages": {
+    "message": "Mesaj",
+    "you": "Siz",
+    "threads": "Konuşmalar",
+    "loading_sms": "SMS'ler telefondan yükleniyor…",
+    "sms_not_loaded": "SMS'ler yüklenmedi",
+    "local_chats_not_loaded": "Yerel sohbetler yüklenmedi",
+    "refresh_both": "Konuşma listesini ve açık konuşmayı yenile",
+    "choose_thread": "Mesajlar",
+    "choose_thread_title": "Bir konuşma seçin",
+    "choose_thread_hint": "Listeden SMS'leri veya bildirimleri açın ya da yeni bir SMS başlatın.",
+    "sms_source": "SMS",
+    "notification_source": "Bildirimlerden",
+    "notification_short": "Bildirim",
+    "reply_unavailable": "Yanıt kullanılamıyor",
+    "threads_unavailable": "Konuşma listesi kullanılamıyor",
+    "refresh_threads": "Konuşmaları yeniden yükle",
+    "refresh_threads_hint": "Seçili telefondan yeniden yüklemek için listeye dönün.",
+    "recipient": "Alıcı numarası",
+    "compose_hint": "Alıcının numarasını girin ve bir SMS yazın. Göndermek için Gönder'i seçin.",
+    "draft": "Mesaj (taslak korunur)",
+    "back_to_threads": "Konuşmalara dön",
+    "new_sms": "Yeni SMS",
+    "history_notice": "Tam konuşma geçmişi değil, yalnızca kaydedilen bildirimler."
+  },
+  "photos": {
+    "no_thumbnail": "Küçük resim alınamadı. Orijinali indirebilirsiniz.",
+    "all_albums": "Tüm albümler",
+    "download": "Orijinali indir"
+  },
+  "apps": {
+    "search": "Uygulama ara",
+    "open_window": "Uygulamayı ayrı pencerede aç"
+  },
+  "deck": {
+    "play_pause": "Oynat / duraklat",
+    "previous": "Önceki parça",
+    "next": "Sonraki parça",
+    "volume_up": "Sesi artır",
+    "volume_down": "Sesi azalt",
+    "main": "Ana"
+  },
+  "cache": {
+    "updating_badge": "Güncelleniyor",
+    "saved_badge": "Önbellekte",
+    "refreshing": "Arka planda yenileniyor",
+    "refresh_failed": "Yenileme başarısız; kaydedilen veriler gösteriliyor",
+    "saved": "Kaydedilen veriler; yenilemek için sağdaki düğmeyi kullanın"
+  },
+  "home": {
+    "timeline": "Zaman çizelgesi",
+    "open_timeline": "Zaman çizelgesini NectarLink'te aç",
+    "event": "Etkinlik",
+    "received": "Telefondan alındı",
+    "sent": "Telefona gönderildi",
+    "no_events": "Son etkinlik yok",
+    "events_failed": "Etkinlikler yüklenemedi",
+    "events_loading": "Etkinlikler yükleniyor…",
+    "select_recipient": "Birden fazla telefon varsa alıcıyı uygulamada seçin",
+    "stop_screen": "Ekranı durdur",
+    "screen": "Ekran",
+    "screen_caption": "Telefon → PC",
+    "screen_hint": "Telefon → PC: telefon ekranı penceresini açın veya kapatın",
+    "files": "Dosyalar",
+    "files_caption": "Telefona gönder",
+    "files_hint": "Gönderilecek dosyaları seçin",
+    "files_target": "Dosyaları {name} cihazına gönder",
+    "files_fallback": "Dosyaları ve alıcıyı NectarLink'te seçin",
+    "files_choose_recipient": "Alıcı seçin",
+    "clipboard": "Pano",
+    "clipboard_caption": "Pano metnini paylaş",
+    "clipboard_hint": "Pano metnini telefona gönder",
+    "clipboard_target": "Geçerli pano metnini {name} cihazına gönder",
+    "stop_ring": "Çalmayı durdur",
+    "find_phone": "Telefonu bul",
+    "ring_caption": "Cihazı çaldır",
+    "waiting": "Telefon bekleniyor",
+    "update_app": "NectarLink'i güncelleyin",
+    "type_placeholder": "Telefon için metin",
+    "stop_typing": "Yazmayı durdur",
+    "transport_only": "Gönderildi. Taslak korundu — telefondaki metin girişini kontrol edin.",
+    "camera": "Kamera",
+    "camera_caption": "Fotoğraf çek",
+    "camera_hint": "Kamerayı NectarLink üzerinden başlat",
+    "stop_webcam": "Kamerayı durdur",
+    "webcam": "Web kamerası",
+    "webcam_caption": "Telefon kameranızı kullanın",
+    "webcam_hint": "Sanal kamerayı başlatın veya durdurun; sürücüler eklenti tarafından kurulmaz",
+    "typing": "Metin girişi",
+    "typing_caption": "Bu PC'den yazın",
+    "typing_hint": "Seçili telefonda metin girişini etkinleştir",
+    "typing_unavailable": "Uzaktan yazma kullanılamıyor. Android'de NectarLink → Ayarlar → İzinler → PC'nizden denetim → PC'nizin fare ve klavyesini kullanın seçeneğini denetleyin.",
+    "notifications": "Bildirimler · {count}",
+    "no_notifications": "Bildirim yok",
+    "notifications_failed": "Bildirimler yüklenemedi",
+    "notifications_loading": "Bildirimler yükleniyor…",
+    "notifications_hint": "NectarLink uygulamasını aç",
+    "notification": "Bildirim"
+  },
+  "controls": {
+    "sound_title": "Telefon sesi",
+    "dnd": "Rahatsız etme",
+    "flashlight": "Fener",
+    "wifi": "Wi-Fi",
+    "bluetooth": "BT",
+    "hotspot": "Hotspot",
+    "update_required": "Güncel bir NectarLink sürümü gerekli",
+    "permission": "Mevcut Android izinleriyle kullanılamıyor",
+    "hotspot_hint": "Açık veya kapalı seçin; telefon durumunu bildirmez",
+    "unknown": "Durum henüz alınmadı",
+    "wifi_off_hint": "Telefonda Wi-Fi'yi kapatın. Bağlantı kesilebilir.",
+    "on": "Açık",
+    "off": "Kapalı",
+    "ring": "Zil",
+    "vibrate": "Titreşim"
+  },
+  "sessions": {
+    "preparing": "Hazırlanıyor…",
+    "asking": "Telefonda izin verin",
+    "watching": "Telefonda izleniyor",
+    "playing": "Ses çalıyor",
+    "enabled": "Etkin",
+    "pc_audio": "Hoparlör olarak telefon",
+    "pc_audio_short": "Hoparlör modu",
+    "pc_audio_caption": "PC sesi → telefon",
+    "watch": "Telefonda izle",
+    "watch_short": "Telefonda video",
+    "watch_caption": "Geçerli videoyu oynat",
+    "phone_audio": "Telefon sesi bu PC'de",
+    "phone_audio_short": "Telefon sesi",
+    "phone_audio_caption": "Telefon sesi → PC",
+    "unavailable": "Şu anda kullanılamıyor",
+    "watch_hint": "Önce PC'de bir video oynatın; telefon onay isteyebilir",
+    "control_hint": "Bir NectarLink oturumunu denetle"
+  },
+  "errors": {
+    "auth_changed": {
+      "title": "API ayarları değişti",
+      "body": "Yeni bağlantı denetleniyor. Eski yanıtlar atıldı; bir işlem ulaşmış olabilir. Yeniden denemeden önce telefonu kontrol edin."
+    },
+    "credentials_missing": {
+      "title": "API dosyası kullanılamıyor",
+      "body": "Genişletilmiş API'li NectarLink sürümünü başlatın ve API'sini etkinleştirin. Zaten etkinse profili ve dosya izinlerini denetleyin."
+    },
+    "credentials_invalid": {
+      "title": "Geçersiz API ayarları",
+      "body": "API dosyası doğrulamadan geçemedi. Uygulamayı ve profili denetleyin; profili silmeyin veya başkasının belirtecini kullanmayın."
+    },
+    "api_unavailable": {
+      "title": "Uygulamaya ulaşılamıyor",
+      "body": "NectarLink'in çalıştığından ve yerel API'sinin etkin olduğundan emin olun, ardından yenileyin."
+    },
+    "unauthorized": {
+      "title": "Yetkilendirme reddedildi",
+      "body": "Uygulamanın aynı kullanıcıyla ve aynı profille çalıştığından emin olun. Yenile, belirteci yeniden okur."
+    },
+    "unsupported": {
+      "title": "API özelliği kullanılamıyor",
+      "body": "Yerel API düzey 2 içeren resmî bir NectarLink masaüstü sürümü kullanın. Yardım düğmesi sürüm sayfasını açar."
+    },
+    "invalid_response": {
+      "title": "Beklenmeyen API yanıtı",
+      "body": "Yanıt biçimi uyumsuz. Uygulama sürümünü denetleyin; geçersiz yanıtlar kaydedilen verilerin yerini almaz."
+    },
+    "permission": {
+      "title": "Özellik erişimi reddedildi",
+      "body": "NectarLink ve Android'deki özellik ayarlarını ve izinlerini denetleyin. HTTP 403 tek başına nedeni belirtmez."
+    },
+    "private_api_disabled": {
+      "body": "PC'de NectarLink'in Yerel API ayarlarında Bildirimler ve mesajlar seçeneğini etkinleştirin, ardından yenileyin."
+    },
+    "apps_elevated": {
+      "title": "Kablosuz hata ayıklama gerekli",
+      "body": "Telefondaki NectarLink'te kablosuz hata ayıklamayı ayarlayın (Elevated modu), ardından uygulama listesini yenileyin."
+    },
+    "feature_toggle_disabled": {
+      "title": "Özellik bu telefon için devre dışı",
+      "body": "NectarLink ayarlarında bu özelliğe seçili telefon için izin verin."
+    },
+    "feature_unsupported": {
+      "title": "Özellik desteklenmiyor",
+      "body": "Bu özellik bu cihaz çifti için kullanılamıyor."
+    },
+    "feature_update_phone": {
+      "title": "Telefondaki NectarLink'i güncelleyin",
+      "body": "Telefona en son NectarLink sürümünü yükleyin, ardından bu sayfayı yenileyin."
+    },
+    "feature_update_desktop": {
+      "title": "PC'deki NectarLink'i güncelleyin",
+      "body": "Bilgisayara en son NectarLink sürümünü yükleyin, ardından bu sayfayı yenileyin."
+    },
+    "chat_unavailable": {
+      "title": "Bu sohbet kullanılamıyor",
+      "body": "Sohbet, NectarLink'in bildirim ayarlarında kaldırıldı veya gizlendi. Diğer konuşmalar hâlâ kullanılabilir."
+    },
+    "sms_denied": {
+      "title": "SMS erişimi devre dışı",
+      "body": "Telefondaki NectarLink'te SMS iznini ve Mesajlar ayarını denetleyin."
+    },
+    "sms_unavailable": {
+      "body": "Telefon SMS listesini döndürmedi. Varsa son eksiksiz liste korunur."
+    },
+    "local_chats_unavailable": {
+      "body": "NectarLink yerel sohbetleri okuyamadı. Varsa son eksiksiz liste korunur."
+    },
+    "loopback_proxy": {
+      "title": "Yerel API için vekil sunucu",
+      "body": "Dux ortamında no_proxy değişkenine 127.0.0.1 ekleyin ve Dux'ı yeniden başlatın. Belirteç vekil sunucu üzerinden gönderilmez."
+    },
+    "photo_details_unavailable": {
+      "title": "Fotoğraf önizlemeleri veya albümler kullanılamıyor",
+      "body": "Fotoğraf listesi hâlâ kullanılabilir. Eksik önizlemeleri ve albümleri yeniden denemek için yenileyin."
+    },
+    "phone_offline": {
+      "title": "Telefon çevrim dışı",
+      "body": "NectarLink'teki telefon bağlantısını ve Android izinlerini denetleyin. Kaydedilen veriler güncel olmayabilir."
+    },
+    "timeout": {
+      "title": "Yanıt zaman aşımına uğradı",
+      "body": "Bağlantıyı denetleyin ve yenileyin. Bekleyen bir işlem varsa önce sonucunu telefonda kontrol edin; otomatik olarak yeniden denenmez."
+    },
+    "request_failed": {
+      "title": "İstek başarısız oldu",
+      "body": "Bağlantıyı ve özellik ayarlarını denetleyin. Yenile verileri yeniden okur; işlemler asla otomatik olarak yeniden denenmez."
+    }
+  },
+  "notifications": {
+    "auth_changed": "Bir işlem sırasında API ayarları değişti. Sonucu bilinmiyor; yeniden denemeden önce telefonu/PC'yi kontrol edin.",
+    "absolute_path": "Mutlak bir yürütülebilir dosya yolu belirtin veya alanı boş bırakın",
+    "launch_failed": "NectarLink başlatılamadı. Yolu ve çalıştırma iznini denetleyin; eksik kitaplıkları tespit etmek için uçbirimde çalıştırın.",
+    "browser_failed": "Tarayıcı açılamadı. Sürüm sayfası: {url}",
+    "action_timeout": "Onay yok. Yeniden denemeden önce telefonu/PC'yi kontrol edin; otomatik yeniden deneme yoktur.",
+    "transfer_accepted": "NectarLink, {name} için isteği kabul etti.",
+    "transfer_cancelled": "Hiçbir şey gönderilmedi. Seçili cihaz veya bağlantı değişti ya da kullanılabilirliği doğrulanamadı.",
+    "transfer_too_large": "Hiçbir şey gönderilmedi. Pano metni veya dosya listesi boyut sınırını aşıyor.",
+    "clipboard_failed": "Geçerli pano NectarLink üzerinden okunamadı. Hiçbir şey gönderilmedi.",
+    "clipboard_empty": "Geçerli PC panosunda paylaşılabilir metin yok.",
+    "picker_unavailable": "Dosya seçici kullanılamıyor. Alıcıyı orada seçmek için Ana sayfadaki NectarLink'i aç düğmesini kullanın. Seçiciyi yeniden denemek için yenileyin.",
+    "picker_invalid": "Hiçbir şey gönderilmedi. UTF-8 dosya adlarına sahip normal yerel dosyalar seçin.",
+    "picker_timeout": "Dosya seçimi bir dakika sonra zaman aşımına uğradı. Hiçbir şey gönderilmedi.",
+    "session_timeout": "Oturum denetimine yanıt yok. Durumu denetleniyor.",
+    "type_timeout": "Teslim onayı yok. Metin alanda kalıyor; otomatik yeniden deneme yoktur.",
+    "toggle_timeout": "Açma/kapama isteğine yanıt yok. Durumu denetleniyor.",
+    "camera_timeout": "Kamera isteğine yanıt yok",
+    "ring_timeout": "Yanıt yok. Telefonun durumu denetleniyor.",
+    "action_failed": "İşlem onaylanmadı. Yeniden denemeden önce telefonu/PC'yi kontrol edin.",
+    "action_limit": "İşlem gönderilmedi. İşlem sınırını sıfırlamak için NectarLink uygulamasını yeniden başlatın.",
+    "action_busy": "İşlem gönderilmedi. NectarLink hâlâ başka bir işlemi yürütüyor.",
+    "another_device": "Bu oturumu başka bir telefon kullanıyor",
+    "nothing_playing": "Önce bilgisayarda bir video oynatın",
+    "unavailable": "Özellik mevcut izinlerle kullanılamıyor",
+    "invalid_json": "Eklenti ile API arasında istek biçimi hatası",
+    "invalid_session": "API oturum türünü tanımadı",
+    "no_device": "Telefon API tarafından kullanılamıyor",
+    "session_failed": "Uygulama oturumu başlatamadı",
+    "api_unavailable": "Yerel NectarLink API'sine ulaşılamıyor",
+    "session_http": "Oturum değiştirilemedi (HTTP {status})",
+    "type_failed": "Teslim onaylanmadı. Metin korundu; yeniden denemeden önce telefonu kontrol edin — metnin bir kısmı ulaşmış olabilir.",
+    "toggle_failed": "Açma/kapama isteği onaylanmadı. Telefonun durumu denetleniyor.",
+    "camera_failed": "Kamera başlatılamadı",
+    "ring_failed": "Telefon isteği kabul etmedi"
+  },
+  "guide": {
+    "topics": "Konular",
+    "panel": "Panel",
+    "sections": "Bölümler",
+    "help": "Yardım",
+    "cache": "Önbellek",
+    "compatibility": "Uyumluluk",
+    "widget": {
+      "title": "Çubuk bileşeni",
+      "body": "Bu paneli açmak için Dux çubuğundaki NectarLink'e tıklayın. Soldaki simgeler bölümler arasında geçiş yapar."
+    },
+    "home": {
+      "title": "Ana sayfa — hızlı işlemler",
+      "body": "Sol sütunda telefon, kısayollar ve denetimler bulunur. Bildirimler ve son etkinlikler sağda birlikte gösterilir."
+    },
+    "settings": {
+      "title": "Kendinize göre ayarlayın",
+      "body": "Sol alttaki dişli simgesi eklenti ayarlarını açar: pil, cihaz adı, çevrim dışı görünürlük ve Ana sayfa bölümleri."
+    },
+    "device": {
+      "title": "Telefon seçme",
+      "body": "Ana sayfada çevrim içi bir cihaz seçin. API düzey 2'de dosyalar ve pano metni o cihaza gider. Eski Desktop sürümlerinde hızlı paylaşım için yalnızca tek bir eşleştirilmiş cihaz olmalıdır."
+    },
+    "messages": {
+      "title": "SMS ve bildirimler",
+      "body": "Soldan bir konuşma seçin veya bir SMS oluşturun. Gönder, geçerli konuşmaya veya alıcı numarasına uygulanır. Taslaklar siz temizleyene veya eklentiyi yeniden yükleyene kadar kalır."
+    },
+    "calls": {
+      "title": "Arama geçmişi ve numara çevirme",
+      "body": "Numarasını alana kopyalamak için son aramalardan birini seçin veya numarayı iki klavyeden biriyle girin. Numarayı yalnızca Ara düğmesi çevirir."
+    },
+    "photos": {
+      "title": "Fotoğraflar ve uygulamalar",
+      "body": "Bir albüm seçin, bir küçük resmi açın ve orijinali indirin. Uygulamalar tıklandığında başlar; ızgara düzenini eklenti ayarlarından seçin."
+    },
+    "deck": {
+      "title": "Deck ve sayfalar",
+      "body": "Deck, tıklandığında yapılandırılmış bir kutucuğu çalıştırır. Diğer bölümlerde oklar sayfaları çevirir; üstteki Yenile geçerli görünümü yeniden okur."
+    },
+    "connection": {
+      "title": "Bağlantı yok veya işlem devre dışı",
+      "body": "NectarLink'i başlatın ve yerel API'sini etkinleştirin. Ağı, Android izinlerini ve cihaz özellik anahtarlarını denetleyin, ardından yenileyin."
+    },
+    "history": {
+      "title": "Eksik sohbet geçmişi",
+      "body": "Sohbetler tam mesajlaşma arşivlerini değil, kaydedilen bildirimleri gösterir. Yanıtlar etkin bir bildirim gerektirir; SMS için ayrı bir telefon izni gerekir."
+    },
+    "unconfirmed": {
+      "title": "İşlem onaylanmadı",
+      "body": "Önce telefonu/PC'yi kontrol edin: istek ulaşmış olabilir. Eklenti hiçbir zaman otomatik olarak yeniden göndermez veya onaylanmamış bir taslağı temizlemez. Ekran ve web kamerası Android izinleri gerektirir."
+    },
+    "preview": {
+      "title": "Eksik fotoğraf küçük resmi",
+      "body": "Bir fotoğraf küçük resim olmadan görünebilir. Dosyayı istiyorsanız kutucuğunu açın ve Orijinali indir'i kullanın."
+    },
+    "navigation": {
+      "title": "Bir bölüme dönme",
+      "body": "Arama, sayfa, konuşma ve albüm her telefon için ayrı hatırlanır. Kaydedilen içerik, önbellek girdisi kullanılabilir olduğu sürece hemen görünür."
+    },
+    "refresh": {
+      "title": "Boş görünüm olmadan yenileme",
+      "body": "Yenileme simgesi arka planda okuma yapıldığını, saat simgesi kaydedilen verileri gösterir. Başarısız yenilemelerde veriler görünür kalır. Bağlıyken sağdaki düğme okumayı zorlar."
+    },
+    "reload": {
+      "title": "Veriler ne zaman yeniden yüklenir",
+      "body": "Sınırlı önbellek yalnızca bellekte tutulur. Yeniden başlatma, yetkilendirmenin değişmesi veya bir girdinin çıkarılması yeni bir okuma gerektirir. İşlemler asla yeniden yürütülmez."
+    },
+    "search": {
+      "title": "Uygulama arama",
+      "body": "Sorguyu uygulamak için Enter'a veya Ara'ya basın. Yeni bir arama ilk sayfadan başlar; tüm uygulamaları görmek için sorguyu temizleyip yeniden arayın."
+    },
+    "api": {
+      "title": "Yerel API düzey 2",
+      "body": "Tüm telefon denetimleri, yerel API düzey 2 içeren resmî bir NectarLink masaüstü sürümü gerektirir. Eski sürümler yine de temel cihaz bilgilerini gösterir."
+    },
+    "niri": {
+      "title": "Niri: Nectar Island",
+      "body": "Niri'de NectarLink, tıklamaları engellememesi için boş Island'ı gizler. Resmî Niri ve Dux kılavuzu, onu tek bir yerde nasıl tutacağınızı gösterir."
+    },
+    "checks": {
+      "title": "Nereden başlamalı",
+      "body": "Uygulamanın çalıştığını, API'nin etkin olduğunu, telefonun bağlı olduğunu ve izinlerin verildiğini denetleyin. Gerekirse mutlak bir yürütülebilir dosya yolu belirtin. Profilinizi ve belirtecinizi gizli tutun."
+    },
+    "theme": {
+      "title": "Tema ve renkler",
+      "body": "Panel, Dux'ın açık ve koyu temalarını izler. Etkin paleti Dux'ta değiştirin; eklentinin ayrı renk ayarları yoktur."
+    }
+  }
+}

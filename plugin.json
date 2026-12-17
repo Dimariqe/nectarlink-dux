@@ -1,0 +1,34 @@
+{
+    "$schema": "https://github.com/duxlabs-dev/dux-shell/raw/refs/heads/master/quickshell/PLUGINS/plugin-schema.json",
+    "id": "nectarLink",
+    "name": "NectarLink",
+    "description": "Phone messages, calls, photos and controls through the NectarLink local API",
+    "version": "1.0.0",
+    "author": "Dimariqe",
+    "license": "GPL-3.0-or-later",
+    "icon": "smartphone",
+    "type": "composite",
+    "capabilities": [
+        "daemon",
+        "dankbar-widget"
+    ],
+    "components": {
+        "daemon": "./NectarLinkService.qml",
+        "widget": "./NectarLinkWidget.qml"
+    },
+    "settings": "./Settings.qml",
+    "requires_dms": ">=2.1.0",
+    "dependencies": [
+        "nectarlink-desktop",
+        "xdg-open",
+        "python3",
+        "python-gobject",
+        "libportal"
+    ],
+    "permissions": [
+        "settings_read",
+        "settings_write",
+        "process",
+        "network"
+    ]
+}

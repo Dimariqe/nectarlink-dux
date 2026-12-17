@@ -1,0 +1,483 @@
+{
+  "setup": {
+    "title": "Connecter NectarLink",
+    "intro": "Le plugin se connecte à l’application de bureau NectarLink. Toutes les commandes du téléphone nécessitent l’API locale de niveau 2.",
+    "install": "1. Choisissez un paquet Linux sur la page des versions, puis installez et lancez NectarLink.",
+    "api": "2. Dans les paramètres de l’application, activez Local automation API (API d’automatisation locale).",
+    "pair": "3. Ajoutez votre téléphone dans NectarLink et confirmez l’association sur les deux appareils.",
+    "instructions": "Paquets Linux",
+    "open": "Ouvrir l’application",
+    "check": "Vérifier la connexion",
+    "credentials_missing": "La connexion n’est pas encore configurée. Lancez l’application et activez son API. Si elle est déjà activée, vérifiez le profil utilisateur et les permissions du fichier.",
+    "credentials_invalid": "Impossible de lire correctement les paramètres de connexion. Vérifiez l’application et le profil ; ne supprimez pas votre profil et ne copiez pas le jeton de quelqu’un d’autre.",
+    "loopback_proxy": "Une connexion à l’API locale via un proxy a été bloquée.",
+    "api_unavailable": "Impossible de joindre l’application. Vérifiez qu’elle est lancée, puis vérifiez à nouveau la connexion.",
+    "unauthorized": "L’application a refusé l’autorisation. Assurez-vous que les deux programmes s’exécutent sous le même utilisateur avec le même profil, puis vérifiez à nouveau.",
+    "auth_changed": "Les paramètres de connexion ont changé. Vérification de la nouvelle connexion ; consultez le téléphone avant de relancer une action précédemment en attente.",
+    "no_devices": "Application connectée, mais aucun téléphone n’a été renvoyé. Ajoutez ou vérifiez votre téléphone dans NectarLink.",
+    "unsupported": "Cette fonction nécessite une version officielle de NectarLink pour ordinateur avec l’API locale de niveau 2.",
+    "invalid_response": "L’application a renvoyé une réponse incompatible. Vérifiez la version de NectarLink en cours d’exécution.",
+    "permission": "L’application a refusé l’accès. Vérifiez les permissions et les paramètres de la fonction ; cette réponse seule n’en indique pas la cause.",
+    "timeout": "La vérification de la connexion a expiré. Vérifiez que l’application est lancée, puis réessayez."
+  },
+  "settings": {
+    "apps_display": "Applications : affichage de la grille",
+    "apps_icons": "Icônes uniquement",
+    "apps_icons_text": "Icônes avec noms",
+    "panel_controls": "Fenêtre : commandes du téléphone",
+    "panel_notifications": "Fenêtre : notifications du téléphone",
+    "panel_timeline": "Fenêtre : chronologie du téléphone",
+    "panel_navigation": "Fenêtre : navigation à gauche",
+    "show_percentage": "Barre : afficher le pourcentage de batterie",
+    "show_charging": "Barre : afficher l’indicateur de charge",
+    "show_name": "Barre : afficher le nom du téléphone",
+    "hide_offline": "Barre : masquer le widget hors connexion",
+    "panel_battery": "Fenêtre : carte de batterie",
+    "panel_actions": "Fenêtre : cartes d’actions",
+    "executable": "Exécutable NectarLink (vide : rechercher dans PATH)"
+  },
+  "common": {
+    "disconnected": "Téléphone déconnecté",
+    "phone_offline": "Le téléphone est hors ligne",
+    "no_connection": "Aucune connexion à NectarLink",
+    "connect_phone": "Connectez d’abord un téléphone",
+    "phone": "Téléphone",
+    "settings": "Paramètres du plugin",
+    "open_app": "Ouvrir NectarLink",
+    "releases_help": "Ouvrir la page officielle des versions de NectarLink",
+    "refresh": "Actualiser",
+    "refresh_page": "Actualiser la section",
+    "previous_page": "Page précédente",
+    "next_page": "Page suivante",
+    "back": "← Retour",
+    "back_to_list": "Retour à la liste",
+    "cancel": "Annuler",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "starting": "Démarrage…",
+    "clear": "Effacer",
+    "search": "Rechercher",
+    "silent": "Silence",
+    "all": "Tout",
+    "show_all": "Tout afficher",
+    "last_known": "Dernier état connu",
+    "no_items": "Aucun élément",
+    "kib": "{size} Kio"
+  },
+  "battery": {
+    "power": "Alimentation",
+    "charging": "En charge",
+    "discharging": "Sur batterie",
+    "time_to_full": "Temps avant charge complète",
+    "estimate_card": "Charge complète dans {estimate}",
+    "estimate_minutes": "≈ {minutes} min",
+    "estimate_hours": "≈ {hours} h",
+    "estimate_hours_minutes": "≈ {hours} h {minutes} min",
+    "last_known": "Dernier niveau de batterie connu",
+    "unknown": "Batterie inconnue",
+    "phone": "Batterie du téléphone"
+  },
+  "connection": {
+    "lan": "Réseau local",
+    "relay": "Relais",
+    "connected": "Connecté",
+    "offline": "Hors ligne"
+  },
+  "pages": {
+    "home": "Accueil",
+    "messages": "Messages",
+    "calls": "Appels",
+    "photos": "Photos",
+    "apps": "Applications",
+    "deck": "Deck",
+    "guide": "Guide",
+    "messages_hint": "SMS et messages issus des notifications",
+    "calls_hint": "Historique des appels et composition de numéros",
+    "photos_hint": "Albums et médias récents",
+    "apps_hint": "Ouvrir les applications du téléphone dans des fenêtres séparées",
+    "deck_hint": "Lancer les tuiles configurées dans NectarLink",
+    "guide_hint": "Fonctions du panneau, configuration et dépannage",
+    "messages_empty": "Les messages apparaîtront ici dès qu’ils seront disponibles sur le téléphone.",
+    "calls_empty": "Aucun appel à afficher.",
+    "photos_empty": "Aucune photo à afficher dans cet album.",
+    "apps_empty": "Aucune application à afficher. Essayez une autre recherche.",
+    "deck_empty": "Ajoutez des tuiles dans NectarLink pour les utiliser ici.",
+    "no_phone": "Aucun téléphone sélectionné",
+    "no_phone_hint": "Associez un téléphone dans NectarLink et sélectionnez-le dans Accueil.",
+    "failed": "Impossible de charger cette section",
+    "loading": "Chargement depuis le téléphone…",
+    "retry_hint": "Vérifiez la connexion et les permissions Android. Utilisez Actualiser en haut à droite pour relire les données.",
+    "loading_hint": "La première lecture peut prendre quelques secondes. Les autres sections restent accessibles à gauche."
+  },
+  "calls": {
+    "incoming": "Entrant",
+    "outgoing": "Sortant",
+    "missed": "Manqué",
+    "rejected": "Refusé",
+    "ringing": "Appel entrant",
+    "active": "En communication",
+    "call": "Appel",
+    "history": "Historique des appels",
+    "number": "Numéro de téléphone",
+    "add_plus": "Insérer +",
+    "erase": "Supprimer le dernier caractère",
+    "number_hint": "Utilisez des chiffres, +, * ou # et la mise en forme habituelle des numéros.",
+    "permission_hint": "La composition est indisponible avec les permissions actuelles.",
+    "dial_hint": "Appeler compose le numéro sur le téléphone sélectionné.",
+    "dial": "Appeler",
+    "new_call": "Composer un numéro",
+    "answer": "Répondre",
+    "end": "Raccrocher",
+    "duration": "{minutes} min {seconds} s"
+  },
+  "messages": {
+    "message": "Message",
+    "you": "Vous",
+    "threads": "Conversations",
+    "loading_sms": "Chargement des SMS depuis le téléphone…",
+    "sms_not_loaded": "SMS non chargés",
+    "local_chats_not_loaded": "Discussions locales non chargées",
+    "refresh_both": "Actualiser la liste des conversations et la conversation ouverte",
+    "choose_thread": "Messages",
+    "choose_thread_title": "Sélectionnez une conversation",
+    "choose_thread_hint": "Ouvrez des SMS ou des notifications depuis la liste, ou commencez un nouveau SMS.",
+    "sms_source": "SMS",
+    "notification_source": "Depuis les notifications",
+    "notification_short": "Notification",
+    "reply_unavailable": "Réponse indisponible",
+    "threads_unavailable": "Liste des conversations indisponible",
+    "refresh_threads": "Recharger les conversations",
+    "refresh_threads_hint": "Revenez à la liste pour la recharger depuis le téléphone sélectionné.",
+    "recipient": "Numéro du destinataire",
+    "compose_hint": "Saisissez le numéro du destinataire et rédigez un SMS. Sélectionnez Envoyer pour l’envoyer.",
+    "draft": "Message (brouillon conservé)",
+    "back_to_threads": "Retour aux conversations",
+    "new_sms": "Nouveau SMS",
+    "history_notice": "Notifications enregistrées uniquement, pas l’historique complet de la conversation."
+  },
+  "photos": {
+    "no_thumbnail": "Aucune miniature reçue. Vous pouvez télécharger l’original.",
+    "all_albums": "Tous les albums",
+    "download": "Télécharger l’original"
+  },
+  "apps": {
+    "search": "Rechercher des applications",
+    "open_window": "Ouvrir l’application dans une fenêtre séparée"
+  },
+  "deck": {
+    "play_pause": "Lecture / pause",
+    "previous": "Piste précédente",
+    "next": "Piste suivante",
+    "volume_up": "Volume +",
+    "volume_down": "Volume −",
+    "main": "Principal"
+  },
+  "cache": {
+    "updating_badge": "Mise à jour",
+    "saved_badge": "En cache",
+    "refreshing": "Actualisation en arrière-plan",
+    "refresh_failed": "Échec de l’actualisation ; affichage des données enregistrées",
+    "saved": "Données enregistrées ; utilisez le bouton à droite pour actualiser"
+  },
+  "home": {
+    "timeline": "Chronologie",
+    "open_timeline": "Ouvrir la chronologie dans NectarLink",
+    "event": "Événement",
+    "received": "Reçu du téléphone",
+    "sent": "Envoyé au téléphone",
+    "no_events": "Aucun événement récent",
+    "events_failed": "Impossible de charger les événements",
+    "events_loading": "Chargement des événements…",
+    "select_recipient": "Avec plusieurs téléphones, sélectionnez le destinataire dans l’application",
+    "stop_screen": "Arrêter l’écran",
+    "screen": "Écran",
+    "screen_caption": "Téléphone → PC",
+    "screen_hint": "Téléphone → PC : ouvrir ou fermer la fenêtre de l’écran du téléphone",
+    "files": "Fichiers",
+    "files_caption": "Envoyer au téléphone",
+    "files_hint": "Choisir les fichiers à envoyer",
+    "files_target": "Envoyer des fichiers à {name}",
+    "files_fallback": "Choisir les fichiers et le destinataire dans NectarLink",
+    "files_choose_recipient": "Choisir le destinataire",
+    "clipboard": "Presse-papiers",
+    "clipboard_caption": "Partager le texte copié",
+    "clipboard_hint": "Envoyer le texte du presse-papiers au téléphone",
+    "clipboard_target": "Envoyer le texte actuel du presse-papiers à {name}",
+    "stop_ring": "Arrêter la sonnerie",
+    "find_phone": "Localiser le téléphone",
+    "ring_caption": "Faire sonner l’appareil",
+    "waiting": "En attente du téléphone",
+    "update_app": "Mettre à jour NectarLink",
+    "type_placeholder": "Texte pour le téléphone",
+    "stop_typing": "Arrêter la saisie",
+    "transport_only": "Envoyé. Brouillon conservé — vérifiez la saisie sur le téléphone.",
+    "camera": "Appareil photo",
+    "camera_caption": "Prendre une photo",
+    "camera_hint": "Lancer l’appareil photo via NectarLink",
+    "stop_webcam": "Arrêter la caméra",
+    "webcam": "Webcam",
+    "webcam_caption": "Utiliser la caméra du téléphone",
+    "webcam_hint": "Démarrer ou arrêter la caméra virtuelle ; le plugin n’installe pas de pilotes",
+    "typing": "Saisie de texte",
+    "typing_caption": "Saisir depuis ce PC",
+    "typing_hint": "Activer la saisie de texte sur le téléphone sélectionné",
+    "typing_unavailable": "La saisie à distance est indisponible. Sur Android, vérifiez NectarLink → Paramètres → Autorisations → Contrôle depuis votre PC → Utiliser la souris et le clavier de votre PC.",
+    "notifications": "Notifications · {count}",
+    "no_notifications": "Aucune notification",
+    "notifications_failed": "Impossible de charger les notifications",
+    "notifications_loading": "Chargement des notifications…",
+    "notifications_hint": "Ouvrir l’application NectarLink",
+    "notification": "Notification"
+  },
+  "controls": {
+    "sound_title": "Son du téléphone",
+    "dnd": "NPD",
+    "flashlight": "Lampe",
+    "wifi": "Wi-Fi",
+    "bluetooth": "BT",
+    "hotspot": "Hotspot",
+    "update_required": "Une version plus récente de NectarLink est requise",
+    "permission": "Indisponible avec les permissions Android actuelles",
+    "hotspot_hint": "Choisissez activé ou désactivé ; le téléphone ne signale pas son état",
+    "unknown": "État pas encore reçu",
+    "wifi_off_hint": "Désactiver le Wi-Fi sur le téléphone. La connexion peut être perdue.",
+    "on": "Activé",
+    "off": "Désactivé",
+    "ring": "Son",
+    "vibrate": "Vibreur"
+  },
+  "sessions": {
+    "preparing": "Préparation…",
+    "asking": "Autorisez sur le téléphone",
+    "watching": "Lecture sur le téléphone",
+    "playing": "Audio en cours",
+    "enabled": "Activé",
+    "pc_audio": "Téléphone comme haut-parleur",
+    "pc_audio_short": "Haut-parleur PC",
+    "pc_audio_caption": "Audio du PC → téléphone",
+    "watch": "Regarder sur le téléphone",
+    "watch_short": "Vidéo sur tél.",
+    "watch_caption": "Lire la vidéo en cours",
+    "phone_audio": "Audio du téléphone sur ce PC",
+    "phone_audio_short": "Audio du tél.",
+    "phone_audio_caption": "Audio du téléphone → PC",
+    "unavailable": "Actuellement indisponible",
+    "watch_hint": "Lancez d’abord une vidéo sur le PC ; le téléphone peut demander une confirmation",
+    "control_hint": "Contrôler une session NectarLink"
+  },
+  "errors": {
+    "auth_changed": {
+      "title": "Paramètres de l’API modifiés",
+      "body": "Vérification de la nouvelle connexion. Les anciennes réponses ont été ignorées ; une action a pu aboutir. Vérifiez le téléphone avant de réessayer."
+    },
+    "credentials_missing": {
+      "title": "Fichier de l’API indisponible",
+      "body": "Lancez la version de NectarLink avec l’API étendue et activez son API. Si elle est déjà activée, vérifiez le profil et les permissions du fichier."
+    },
+    "credentials_invalid": {
+      "title": "Paramètres de l’API invalides",
+      "body": "La validation du fichier de l’API a échoué. Vérifiez l’application et le profil ; ne supprimez pas le profil et n’utilisez pas le jeton de quelqu’un d’autre."
+    },
+    "api_unavailable": {
+      "title": "Impossible de joindre l’application",
+      "body": "Vérifiez que NectarLink est lancé et que son API locale est activée, puis actualisez."
+    },
+    "unauthorized": {
+      "title": "Autorisation refusée",
+      "body": "Vérifiez que l’application s’exécute sous le même utilisateur avec le même profil. Actualiser relit le jeton."
+    },
+    "unsupported": {
+      "title": "Fonction de l’API indisponible",
+      "body": "Utilisez une version officielle de NectarLink pour ordinateur avec l’API locale de niveau 2. Le bouton d’aide ouvre la page des versions."
+    },
+    "invalid_response": {
+      "title": "Réponse inattendue de l’API",
+      "body": "Le format de la réponse est incompatible. Vérifiez la version de l’application ; les réponses invalides ne remplacent pas les données enregistrées."
+    },
+    "permission": {
+      "title": "Accès à la fonction refusé",
+      "body": "Vérifiez les paramètres et permissions de la fonction dans NectarLink et Android. Une erreur HTTP 403 seule n’en indique pas la cause."
+    },
+    "private_api_disabled": {
+      "body": "Sur le PC, activez Notifications et messages dans les paramètres de l’API locale de NectarLink, puis actualisez."
+    },
+    "apps_elevated": {
+      "title": "Débogage sans fil requis",
+      "body": "Configurez le débogage sans fil dans NectarLink sur le téléphone (mode Elevated), puis actualisez la liste des applications."
+    },
+    "feature_toggle_disabled": {
+      "title": "Fonction désactivée pour ce téléphone",
+      "body": "Autorisez cette fonction pour le téléphone sélectionné dans les paramètres de NectarLink."
+    },
+    "feature_unsupported": {
+      "title": "Fonction non prise en charge",
+      "body": "Cette fonction est indisponible pour cette paire d’appareils."
+    },
+    "feature_update_phone": {
+      "title": "Mettez à jour NectarLink sur le téléphone",
+      "body": "Installez la dernière version de NectarLink sur le téléphone, puis actualisez cette page."
+    },
+    "feature_update_desktop": {
+      "title": "Mettez à jour NectarLink sur le PC",
+      "body": "Installez la dernière version de NectarLink sur l’ordinateur, puis actualisez cette page."
+    },
+    "chat_unavailable": {
+      "title": "Cette discussion est indisponible",
+      "body": "La discussion a été supprimée ou masquée dans les paramètres de notification de NectarLink. Les autres conversations restent disponibles."
+    },
+    "sms_denied": {
+      "title": "L’accès aux SMS est désactivé",
+      "body": "Vérifiez la permission SMS et le paramètre Messages dans NectarLink sur le téléphone."
+    },
+    "sms_unavailable": {
+      "body": "Le téléphone n’a pas renvoyé la liste des SMS. La dernière liste complète est conservée si elle existe."
+    },
+    "local_chats_unavailable": {
+      "body": "NectarLink n’a pas pu lire les discussions locales. La dernière liste complète est conservée si elle existe."
+    },
+    "loopback_proxy": {
+      "title": "Proxy pour l’API locale",
+      "body": "Ajoutez 127.0.0.1 à no_proxy dans l’environnement de Dux et redémarrez Dux. Le jeton n’est pas envoyé via un proxy."
+    },
+    "photo_details_unavailable": {
+      "title": "Aperçus ou albums photo indisponibles",
+      "body": "La liste des photos reste disponible. Actualisez pour réessayer de charger les aperçus et albums manquants."
+    },
+    "phone_offline": {
+      "title": "Le téléphone est hors ligne",
+      "body": "Vérifiez la connexion du téléphone dans NectarLink et ses permissions Android. Les données enregistrées peuvent être obsolètes."
+    },
+    "timeout": {
+      "title": "Délai de réponse dépassé",
+      "body": "Vérifiez la connexion et actualisez. Si une action était en attente, vérifiez d’abord son résultat sur le téléphone ; elle n’est pas relancée automatiquement."
+    },
+    "request_failed": {
+      "title": "Échec de la requête",
+      "body": "Vérifiez la connexion et les paramètres de la fonction. Actualiser relit les données ; les actions ne sont jamais relancées automatiquement."
+    }
+  },
+  "notifications": {
+    "auth_changed": "Les paramètres de l’API ont changé pendant une action. Son résultat est inconnu ; vérifiez le téléphone ou le PC avant de réessayer.",
+    "absolute_path": "Indiquez un chemin absolu vers l’exécutable ou laissez le champ vide",
+    "launch_failed": "Impossible de lancer NectarLink. Vérifiez le chemin et la permission d’exécution ; lancez-le dans un terminal pour diagnostiquer les bibliothèques manquantes.",
+    "browser_failed": "Impossible d’ouvrir le navigateur. Page des versions : {url}",
+    "action_timeout": "Aucune confirmation. Vérifiez le téléphone ou le PC avant de réessayer ; il n’y a pas de nouvelle tentative automatique.",
+    "transfer_accepted": "NectarLink a accepté la demande pour {name}.",
+    "transfer_cancelled": "Rien n’a été envoyé. L’appareil sélectionné ou la connexion a changé, ou sa disponibilité n’a pas pu être vérifiée.",
+    "transfer_too_large": "Rien n’a été envoyé. Le texte du presse-papiers ou la liste de fichiers dépasse la taille maximale.",
+    "clipboard_failed": "Impossible de lire le presse-papiers actuel via NectarLink. Rien n’a été envoyé.",
+    "clipboard_empty": "Aucun texte partageable dans le presse-papiers actuel du PC.",
+    "picker_unavailable": "Sélecteur de fichiers indisponible. Utilisez Ouvrir NectarLink dans Accueil pour y choisir le destinataire. Actualisez pour réessayer le sélecteur.",
+    "picker_invalid": "Rien n’a été envoyé. Sélectionnez des fichiers locaux ordinaires dont le nom est en UTF-8.",
+    "picker_timeout": "La sélection des fichiers a expiré au bout d’une minute. Rien n’a été envoyé.",
+    "session_timeout": "Aucune réponse à la commande de session. Vérification de son état.",
+    "type_timeout": "Aucune confirmation de livraison. Le texte reste dans le champ ; il n’y a pas de nouvelle tentative automatique.",
+    "toggle_timeout": "Aucune réponse à la demande de basculement. Vérification de son état.",
+    "camera_timeout": "Aucune réponse à la demande d’appareil photo",
+    "ring_timeout": "Aucune réponse. Vérification de l’état du téléphone.",
+    "action_failed": "Action non confirmée. Vérifiez le téléphone ou le PC avant de réessayer.",
+    "action_limit": "Action non envoyée. Redémarrez l’application NectarLink pour réinitialiser sa limite d’actions.",
+    "action_busy": "Action non envoyée. NectarLink traite encore une autre action.",
+    "another_device": "Un autre téléphone utilise cette session",
+    "nothing_playing": "Lancez d’abord une vidéo sur l’ordinateur",
+    "unavailable": "Fonction indisponible avec les permissions actuelles",
+    "invalid_json": "Erreur de format de requête entre le plugin et l’API",
+    "invalid_session": "L’API n’a pas reconnu le type de session",
+    "no_device": "Le téléphone est indisponible pour l’API",
+    "session_failed": "L’application n’a pas pu démarrer la session",
+    "api_unavailable": "Impossible de joindre l’API locale de NectarLink",
+    "session_http": "Impossible de modifier la session (HTTP {status})",
+    "type_failed": "Livraison non confirmée. Texte conservé ; vérifiez le téléphone avant de réessayer — une partie du texte a pu arriver.",
+    "toggle_failed": "Demande de basculement non confirmée. Vérification de l’état du téléphone.",
+    "camera_failed": "Impossible de lancer l’appareil photo",
+    "ring_failed": "Le téléphone n’a pas accepté la demande"
+  },
+  "guide": {
+    "topics": "Sujets",
+    "panel": "Panneau",
+    "sections": "Sections",
+    "help": "Aide",
+    "cache": "Cache",
+    "compatibility": "Compatibilité",
+    "widget": {
+      "title": "Widget de la barre",
+      "body": "Cliquez sur NectarLink dans la barre Dux pour ouvrir ce panneau. Les icônes à gauche permettent de changer de section."
+    },
+    "home": {
+      "title": "Accueil — actions rapides",
+      "body": "La colonne de gauche regroupe le téléphone, les raccourcis et les commandes. Les notifications et l’activité récente sont affichées ensemble à droite."
+    },
+    "settings": {
+      "title": "Personnalisez-le",
+      "body": "L’engrenage en bas à gauche ouvre les paramètres du plugin : batterie, nom de l’appareil, visibilité hors ligne et sections de l’accueil."
+    },
+    "device": {
+      "title": "Choisir un téléphone",
+      "body": "Sélectionnez un appareil en ligne dans Accueil. Avec l’API de niveau 2, les fichiers et le texte du presse-papiers sont envoyés à cet appareil. Avec les anciennes versions de Desktop, le partage rapide nécessite un seul appareil associé."
+    },
+    "messages": {
+      "title": "SMS et notifications",
+      "body": "Choisissez une conversation à gauche ou créez un SMS. Envoyer agit sur la conversation en cours ou sur le numéro du destinataire. Les brouillons restent jusqu’à ce que vous les effaciez ou rechargiez le plugin."
+    },
+    "calls": {
+      "title": "Historique et composition",
+      "body": "Sélectionnez un appel récent pour copier son numéro dans le champ, ou saisissez-le avec l’un ou l’autre clavier. Seul le bouton Appeler lance l’appel."
+    },
+    "photos": {
+      "title": "Photos et applications",
+      "body": "Choisissez un album, ouvrez une miniature et téléchargez l’original. Les applications se lancent d’un clic ; choisissez la disposition de la grille dans les paramètres du plugin."
+    },
+    "deck": {
+      "title": "Deck et pages",
+      "body": "Deck lance une tuile configurée d’un clic. Dans les autres sections, les flèches changent de page ; Actualiser en haut relit la vue actuelle."
+    },
+    "connection": {
+      "title": "Pas de connexion ou action désactivée",
+      "body": "Lancez NectarLink et activez son API locale. Vérifiez le réseau, les permissions Android et les interrupteurs de fonctions de l’appareil, puis actualisez."
+    },
+    "history": {
+      "title": "Historique de discussion manquant",
+      "body": "Les discussions affichent les notifications enregistrées, pas les archives complètes des messageries. Répondre nécessite une notification active ; les SMS nécessitent une permission distincte sur le téléphone."
+    },
+    "unconfirmed": {
+      "title": "Action non confirmée",
+      "body": "Vérifiez d’abord le téléphone ou le PC : la demande a pu arriver. Le plugin ne renvoie jamais automatiquement et n’efface pas un brouillon non confirmé. L’écran et la webcam nécessitent des permissions Android."
+    },
+    "preview": {
+      "title": "Miniature de photo manquante",
+      "body": "Une photo peut apparaître sans miniature. Ouvrez sa tuile et utilisez Télécharger l’original si vous voulez le fichier."
+    },
+    "navigation": {
+      "title": "Revenir à une section",
+      "body": "La recherche, la page, la conversation et l’album sont mémorisés pour chaque téléphone. Le contenu enregistré s’affiche immédiatement tant que son entrée reste dans le cache."
+    },
+    "refresh": {
+      "title": "Actualiser sans écran vide",
+      "body": "Une icône d’actualisation indique une lecture en arrière-plan ; une horloge indique des données enregistrées. En cas d’échec, elles restent visibles. Le bouton de droite force une lecture lorsque la connexion est établie."
+    },
+    "reload": {
+      "title": "Quand les données sont rechargées",
+      "body": "Le cache limité réside uniquement en mémoire. Un redémarrage, un changement d’autorisation ou l’éviction d’une entrée impose une nouvelle lecture. Les actions ne sont jamais rejouées."
+    },
+    "search": {
+      "title": "Rechercher des applications",
+      "body": "Appuyez sur Entrée ou sur Rechercher pour appliquer la requête. Une nouvelle recherche commence à la première page ; effacez la requête et relancez la recherche pour voir toutes les applications."
+    },
+    "api": {
+      "title": "API locale de niveau 2",
+      "body": "Toutes les commandes du téléphone nécessitent une version officielle de NectarLink pour ordinateur avec l’API locale de niveau 2. Les anciennes versions affichent toujours les informations de base de l’appareil."
+    },
+    "niri": {
+      "title": "Niri : Nectar Island",
+      "body": "Sous Niri, NectarLink masque un Island vide pour qu’il n’intercepte pas les clics. Le guide officiel Niri et Dux explique comment le garder au même endroit."
+    },
+    "checks": {
+      "title": "Par où commencer",
+      "body": "Vérifiez que l’application est lancée, l’API activée, le téléphone connecté et les permissions accordées. Indiquez un chemin absolu vers l’exécutable si nécessaire. Gardez votre profil et votre jeton privés."
+    },
+    "theme": {
+      "title": "Thème et couleurs",
+      "body": "Le panneau suit les thèmes clair et sombre de Dux. Changez la palette active dans Dux ; le plugin n’a pas de paramètres de couleur distincts."
+    }
+  }
+}

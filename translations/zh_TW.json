@@ -1,0 +1,483 @@
+{
+  "setup": {
+    "title": "連線 NectarLink",
+    "intro": "外掛程式會連線至 NectarLink 桌面應用程式。完整的手機控制功能需要本機 API 等級 2。",
+    "install": "1. 從發行頁面選擇 Linux 套件，安裝後啟動 NectarLink。",
+    "api": "2. 在應用程式設定中啟用 Local automation API（本機自動化 API）。",
+    "pair": "3. 在 NectarLink 中新增手機，並在兩部裝置上確認配對。",
+    "instructions": "Linux 套件",
+    "open": "開啟應用程式",
+    "check": "檢查連線",
+    "credentials_missing": "尚未設定連線。請啟動應用程式並啟用其 API。若已啟用，請檢查使用者設定檔與檔案權限。",
+    "credentials_invalid": "無法正確讀取連線設定。請檢查應用程式與設定檔；請勿刪除設定檔或複製他人的權杖。",
+    "loopback_proxy": "已封鎖經由代理伺服器連線至本機 API 的連線。",
+    "api_unavailable": "無法連線至應用程式。請確認應用程式正在執行，然後再次檢查連線。",
+    "unauthorized": "應用程式拒絕授權。請確認兩個程式以同一使用者、同一設定檔執行，然後再次檢查。",
+    "auth_changed": "連線設定已變更，正在檢查新連線；重試先前尚未完成的動作前，請先檢查手機。",
+    "no_devices": "已連線至應用程式，但未傳回任何手機。請在 NectarLink 中新增或檢查手機。",
+    "unsupported": "此功能需要具備本機 API 等級 2 的官方 NectarLink 桌面版本。",
+    "invalid_response": "應用程式傳回不相容的回應。請檢查正在執行的 NectarLink 版本。",
+    "permission": "應用程式拒絕存取。請檢查功能權限與設定；僅憑此回應無法判斷原因。",
+    "timeout": "連線檢查逾時。請確認應用程式正在執行，然後再試一次。"
+  },
+  "settings": {
+    "apps_display": "應用程式：格狀顯示",
+    "apps_icons": "僅圖示",
+    "apps_icons_text": "圖示與名稱",
+    "panel_controls": "彈出視窗：手機控制",
+    "panel_notifications": "彈出視窗：手機通知",
+    "panel_timeline": "彈出視窗：手機時間軸",
+    "panel_navigation": "彈出視窗：左側導覽",
+    "show_percentage": "工作列：顯示電量百分比",
+    "show_charging": "工作列：顯示充電指示",
+    "show_name": "工作列：顯示手機名稱",
+    "hide_offline": "工作列：中斷連線時隱藏小工具",
+    "panel_battery": "彈出視窗：電池卡片",
+    "panel_actions": "彈出視窗：動作卡片",
+    "executable": "NectarLink 執行檔（留空：從 PATH 搜尋）"
+  },
+  "common": {
+    "disconnected": "手機已中斷連線",
+    "phone_offline": "手機離線",
+    "no_connection": "未連線至 NectarLink",
+    "connect_phone": "請先連線手機",
+    "phone": "手機",
+    "settings": "外掛程式設定",
+    "open_app": "開啟 NectarLink",
+    "releases_help": "開啟 NectarLink 官方發行頁面",
+    "refresh": "重新整理",
+    "refresh_page": "重新整理此區段",
+    "previous_page": "上一頁",
+    "next_page": "下一頁",
+    "back": "← 返回",
+    "back_to_list": "返回清單",
+    "cancel": "取消",
+    "send": "傳送",
+    "sending": "傳送中…",
+    "starting": "啟動中…",
+    "clear": "清除",
+    "search": "搜尋",
+    "silent": "靜音",
+    "all": "全部",
+    "show_all": "顯示全部",
+    "last_known": "最後已知",
+    "no_items": "沒有項目",
+    "kib": "{size} KiB"
+  },
+  "battery": {
+    "power": "電源",
+    "charging": "充電中",
+    "discharging": "使用電池",
+    "time_to_full": "充飽所需時間",
+    "estimate_card": "{estimate}後充飽",
+    "estimate_minutes": "≈ {minutes} 分鐘",
+    "estimate_hours": "≈ {hours} 小時",
+    "estimate_hours_minutes": "≈ {hours} 小時 {minutes} 分鐘",
+    "last_known": "最後已知電量",
+    "unknown": "電量不明",
+    "phone": "手機電量"
+  },
+  "connection": {
+    "lan": "區域網路",
+    "relay": "中繼",
+    "connected": "已連線",
+    "offline": "離線"
+  },
+  "pages": {
+    "home": "首頁",
+    "messages": "訊息",
+    "calls": "通話",
+    "photos": "相片",
+    "apps": "應用程式",
+    "deck": "Deck",
+    "guide": "說明",
+    "messages_hint": "簡訊與來自通知的訊息",
+    "calls_hint": "通話記錄與手機撥號",
+    "photos_hint": "相簿與最近的媒體",
+    "apps_hint": "在獨立視窗中開啟手機應用程式",
+    "deck_hint": "執行在 NectarLink 中設定的磚塊",
+    "guide_hint": "面板功能、設定與疑難排解",
+    "messages_empty": "手機上有可用訊息時，就會顯示在這裡。",
+    "calls_empty": "沒有可顯示的通話記錄。",
+    "photos_empty": "此相簿中沒有可顯示的相片。",
+    "apps_empty": "沒有可顯示的應用程式。請嘗試其他搜尋。",
+    "deck_empty": "在 NectarLink 中新增磚塊，即可在此使用。",
+    "no_phone": "未選取手機",
+    "no_phone_hint": "請在 NectarLink 中配對手機，並在首頁選取。",
+    "failed": "無法載入此區段",
+    "loading": "正在從手機載入…",
+    "retry_hint": "請檢查連線與 Android 權限。使用右上角的「重新整理」再次讀取。",
+    "loading_hint": "第一次讀取可能需要幾秒鐘。左側的其他區段仍可使用。"
+  },
+  "calls": {
+    "incoming": "來電",
+    "outgoing": "撥出",
+    "missed": "未接",
+    "rejected": "已拒接",
+    "ringing": "來電中",
+    "active": "通話中",
+    "call": "通話",
+    "history": "通話記錄",
+    "number": "電話號碼",
+    "add_plus": "插入 +",
+    "erase": "刪除最後一個字元",
+    "number_hint": "請使用數字、+、* 或 # 及一般號碼格式。",
+    "permission_hint": "目前的權限無法撥號。",
+    "dial_hint": "「撥打」會在選取的手機上撥出號碼。",
+    "dial": "撥打",
+    "new_call": "撥打號碼",
+    "answer": "接聽",
+    "end": "結束通話",
+    "duration": "{minutes} 分 {seconds} 秒"
+  },
+  "messages": {
+    "message": "訊息",
+    "you": "你",
+    "threads": "對話",
+    "loading_sms": "正在從手機載入簡訊…",
+    "sms_not_loaded": "簡訊未載入",
+    "local_chats_not_loaded": "本機聊天未載入",
+    "refresh_both": "重新整理對話清單與已開啟的對話",
+    "choose_thread": "訊息",
+    "choose_thread_title": "選取對話",
+    "choose_thread_hint": "從清單開啟簡訊或通知，或撰寫新簡訊。",
+    "sms_source": "簡訊",
+    "notification_source": "來自通知",
+    "notification_short": "通知",
+    "reply_unavailable": "無法回覆",
+    "threads_unavailable": "無法取得對話清單",
+    "refresh_threads": "重新載入對話",
+    "refresh_threads_hint": "返回清單，從選取的手機重新載入。",
+    "recipient": "收件者號碼",
+    "compose_hint": "輸入收件者號碼並撰寫簡訊，然後選取「傳送」。",
+    "draft": "訊息（保留草稿）",
+    "back_to_threads": "返回對話",
+    "new_sms": "新簡訊",
+    "history_notice": "僅顯示已儲存的通知，並非完整的對話記錄。"
+  },
+  "photos": {
+    "no_thumbnail": "未收到縮圖。你可以下載原始檔案。",
+    "all_albums": "所有相簿",
+    "download": "下載原始檔案"
+  },
+  "apps": {
+    "search": "搜尋應用程式",
+    "open_window": "在獨立視窗中開啟應用程式"
+  },
+  "deck": {
+    "play_pause": "播放／暫停",
+    "previous": "上一首",
+    "next": "下一首",
+    "volume_up": "提高音量",
+    "volume_down": "降低音量",
+    "main": "主要"
+  },
+  "cache": {
+    "updating_badge": "更新中",
+    "saved_badge": "已快取",
+    "refreshing": "正在背景重新整理",
+    "refresh_failed": "重新整理失敗；顯示已儲存的資料",
+    "saved": "已儲存的資料；使用右側按鈕重新整理"
+  },
+  "home": {
+    "timeline": "時間軸",
+    "open_timeline": "在 NectarLink 中開啟時間軸",
+    "event": "事件",
+    "received": "從手機接收",
+    "sent": "已傳送至手機",
+    "no_events": "沒有最近的事件",
+    "events_failed": "無法載入事件",
+    "events_loading": "正在載入事件…",
+    "select_recipient": "若有多部手機，請在應用程式中選取收件者",
+    "stop_screen": "停止畫面",
+    "screen": "畫面",
+    "screen_caption": "手機 → 電腦",
+    "screen_hint": "手機 → 電腦：開啟或關閉手機畫面視窗",
+    "files": "檔案",
+    "files_caption": "傳送至手機",
+    "files_hint": "選擇要傳送的檔案",
+    "files_target": "傳送檔案至 {name}",
+    "files_fallback": "在 NectarLink 中選擇檔案與收件者",
+    "files_choose_recipient": "選擇收件者",
+    "clipboard": "剪貼簿",
+    "clipboard_caption": "分享剪貼簿文字",
+    "clipboard_hint": "將剪貼簿文字傳送至手機",
+    "clipboard_target": "將目前的剪貼簿文字傳送至 {name}",
+    "stop_ring": "停止響鈴",
+    "find_phone": "尋找手機",
+    "ring_caption": "讓裝置響鈴",
+    "waiting": "等待手機中",
+    "update_app": "更新 NectarLink",
+    "type_placeholder": "要傳到手機的文字",
+    "stop_typing": "停止輸入",
+    "transport_only": "已傳送，並保留草稿。請檢查手機上的文字輸入。",
+    "camera": "相機",
+    "camera_caption": "拍照",
+    "camera_hint": "透過 NectarLink 啟動相機",
+    "stop_webcam": "停止視訊鏡頭",
+    "webcam": "視訊鏡頭",
+    "webcam_caption": "使用手機相機",
+    "webcam_hint": "啟動或停止虛擬相機；外掛程式不會安裝驅動程式",
+    "typing": "文字輸入",
+    "typing_caption": "從這部電腦輸入",
+    "typing_hint": "在選取的手機上啟用文字輸入",
+    "typing_unavailable": "無法使用遠端輸入。請在 Android 上檢查 NectarLink → 設定 → 權限 → 從電腦控制 → 使用電腦的滑鼠和鍵盤。",
+    "notifications": "通知 · {count}",
+    "no_notifications": "沒有通知",
+    "notifications_failed": "無法載入通知",
+    "notifications_loading": "正在載入通知…",
+    "notifications_hint": "開啟 NectarLink 應用程式",
+    "notification": "通知"
+  },
+  "controls": {
+    "sound_title": "手機音效",
+    "dnd": "勿擾",
+    "flashlight": "手電筒",
+    "wifi": "Wi-Fi",
+    "bluetooth": "藍牙",
+    "hotspot": "無線基地台",
+    "update_required": "需要更新版的 NectarLink",
+    "permission": "目前的 Android 權限無法使用",
+    "hotspot_hint": "選擇開啟或關閉；手機不會回報其狀態",
+    "unknown": "尚未收到狀態",
+    "wifi_off_hint": "關閉手機的 Wi-Fi。連線可能會中斷。",
+    "on": "開啟",
+    "off": "關閉",
+    "ring": "響鈴",
+    "vibrate": "震動"
+  },
+  "sessions": {
+    "preparing": "準備中…",
+    "asking": "請在手機上允許",
+    "watching": "正在手機上觀看",
+    "playing": "正在播放音訊",
+    "enabled": "已啟用",
+    "pc_audio": "手機作為喇叭",
+    "pc_audio_short": "手機作為喇叭",
+    "pc_audio_caption": "電腦音訊 → 手機",
+    "watch": "在手機上觀看",
+    "watch_short": "手機上播放影片",
+    "watch_caption": "播放目前的影片",
+    "phone_audio": "在這部電腦上播放手機音訊",
+    "phone_audio_short": "手機音訊",
+    "phone_audio_caption": "手機音訊 → 電腦",
+    "unavailable": "目前無法使用",
+    "watch_hint": "請先在電腦上播放影片；手機可能會要求確認",
+    "control_hint": "控制 NectarLink 工作階段"
+  },
+  "errors": {
+    "auth_changed": {
+      "title": "API 設定已變更",
+      "body": "正在檢查新連線。已捨棄舊的回應；動作可能已送達。重試前請先檢查手機。"
+    },
+    "credentials_missing": {
+      "title": "無法取得 API 檔案",
+      "body": "請啟動具擴充 API 的 NectarLink 版本並啟用其 API。若已啟用，請檢查設定檔與檔案權限。"
+    },
+    "credentials_invalid": {
+      "title": "API 設定無效",
+      "body": "API 檔案驗證失敗。請檢查應用程式與設定檔；請勿刪除設定檔或使用他人的權杖。"
+    },
+    "api_unavailable": {
+      "title": "無法連線至應用程式",
+      "body": "請確認 NectarLink 正在執行且已啟用本機 API，然後重新整理。"
+    },
+    "unauthorized": {
+      "title": "授權遭拒",
+      "body": "請確認應用程式以同一使用者、同一設定檔執行。重新整理時會重新讀取權杖。"
+    },
+    "unsupported": {
+      "title": "無法使用 API 功能",
+      "body": "請使用具備本機 API 等級 2 的官方 NectarLink 桌面版本。說明按鈕會開啟發行頁面。"
+    },
+    "invalid_response": {
+      "title": "非預期的 API 回應",
+      "body": "回應格式不相容。請檢查應用程式版本；無效的回應不會取代已儲存的資料。"
+    },
+    "permission": {
+      "title": "功能存取遭拒",
+      "body": "請檢查 NectarLink 與 Android 中的功能設定和權限。僅憑 HTTP 403 無法判斷原因。"
+    },
+    "private_api_disabled": {
+      "body": "請在電腦上 NectarLink 的本機 API 設定中啟用「通知與訊息」，然後重新整理。"
+    },
+    "apps_elevated": {
+      "title": "需要無線偵錯",
+      "body": "請在手機上的 NectarLink 中設定無線偵錯（Elevated 模式），然後重新整理應用程式清單。"
+    },
+    "feature_toggle_disabled": {
+      "title": "此手機已停用此功能",
+      "body": "請在 NectarLink 設定中為選取的手機允許此功能。"
+    },
+    "feature_unsupported": {
+      "title": "不支援此功能",
+      "body": "這組裝置無法使用此功能。"
+    },
+    "feature_update_phone": {
+      "title": "請更新手機上的 NectarLink",
+      "body": "請在手機上安裝最新版 NectarLink，然後重新整理此頁面。"
+    },
+    "feature_update_desktop": {
+      "title": "請更新電腦上的 NectarLink",
+      "body": "請在電腦上安裝最新版 NectarLink，然後重新整理此頁面。"
+    },
+    "chat_unavailable": {
+      "title": "無法使用此聊天",
+      "body": "此聊天已在 NectarLink 的通知設定中移除或隱藏。其他對話仍可使用。"
+    },
+    "sms_denied": {
+      "title": "簡訊存取已停用",
+      "body": "請檢查手機上 NectarLink 的簡訊權限與訊息設定。"
+    },
+    "sms_unavailable": {
+      "body": "手機未傳回簡訊清單。若有先前完整的清單，將予以保留。"
+    },
+    "local_chats_unavailable": {
+      "body": "NectarLink 無法讀取本機聊天。若有先前完整的清單，將予以保留。"
+    },
+    "loopback_proxy": {
+      "title": "本機 API 使用了代理伺服器",
+      "body": "請在 Dux 的環境變數 no_proxy 中加入 127.0.0.1，然後重新啟動 Dux。權杖不會經由代理伺服器傳送。"
+    },
+    "photo_details_unavailable": {
+      "title": "無法取得相片預覽或相簿",
+      "body": "相片清單仍可使用。重新整理即可重試載入缺少的預覽與相簿。"
+    },
+    "phone_offline": {
+      "title": "手機離線",
+      "body": "請在 NectarLink 中檢查手機連線及其 Android 權限。已儲存的資料可能已過時。"
+    },
+    "timeout": {
+      "title": "回應逾時",
+      "body": "請檢查連線並重新整理。若有尚未完成的動作，請先在手機上確認結果；系統不會自動重試。"
+    },
+    "request_failed": {
+      "title": "要求失敗",
+      "body": "請檢查連線與功能設定。重新整理只會重新讀取資料；動作絕不會自動重試。"
+    }
+  },
+  "notifications": {
+    "auth_changed": "執行動作期間 API 設定已變更，結果不明；重試前請先檢查手機／電腦。",
+    "absolute_path": "請設定執行檔的絕對路徑，或將欄位留空",
+    "launch_failed": "無法啟動 NectarLink。請檢查路徑與執行權限；可在終端機中執行以診斷缺少的程式庫。",
+    "browser_failed": "無法開啟瀏覽器。發行頁面：{url}",
+    "action_timeout": "未收到確認。重試前請先檢查手機／電腦；系統不會自動重試。",
+    "transfer_accepted": "NectarLink 已接受傳送至 {name} 的要求。",
+    "transfer_cancelled": "未傳送任何內容。選取的裝置或連線已變更，或無法確認其可用性。",
+    "transfer_too_large": "未傳送任何內容。剪貼簿文字或檔案清單超過大小限制。",
+    "clipboard_failed": "無法透過 NectarLink 讀取目前的剪貼簿。未傳送任何內容。",
+    "clipboard_empty": "電腦目前的剪貼簿中沒有可分享的文字。",
+    "picker_unavailable": "無法使用檔案選擇器。請使用首頁的「開啟 NectarLink」在該處選擇收件者。重新整理即可再次嘗試檔案選擇器。",
+    "picker_invalid": "未傳送任何內容。請選取檔名為 UTF-8 的一般本機檔案。",
+    "picker_timeout": "選擇檔案已逾時（一分鐘）。未傳送任何內容。",
+    "session_timeout": "工作階段控制沒有回應。正在檢查其狀態。",
+    "type_timeout": "未收到送達確認。文字仍保留在欄位中；系統不會自動重試。",
+    "toggle_timeout": "切換要求沒有回應。正在檢查其狀態。",
+    "camera_timeout": "相機要求沒有回應",
+    "ring_timeout": "沒有回應。正在檢查手機狀態。",
+    "action_failed": "動作未確認。重試前請先檢查手機／電腦。",
+    "action_limit": "動作未傳送。請重新啟動 NectarLink 應用程式以重設動作限制。",
+    "action_busy": "動作未傳送。NectarLink 仍在處理另一個動作。",
+    "another_device": "另一部手機正在使用此工作階段",
+    "nothing_playing": "請先在電腦上播放影片",
+    "unavailable": "目前的權限無法使用此功能",
+    "invalid_json": "外掛程式與 API 之間的要求格式錯誤",
+    "invalid_session": "API 無法辨識工作階段類型",
+    "no_device": "API 無法存取手機",
+    "session_failed": "應用程式無法啟動工作階段",
+    "api_unavailable": "無法連線至 NectarLink 本機 API",
+    "session_http": "無法變更工作階段（HTTP {status}）",
+    "type_failed": "未確認送達。文字已保留；重試前請先檢查手機，部分文字可能已送達。",
+    "toggle_failed": "切換要求未確認。正在檢查手機狀態。",
+    "camera_failed": "無法啟動相機",
+    "ring_failed": "手機未接受要求"
+  },
+  "guide": {
+    "topics": "主題",
+    "panel": "面板",
+    "sections": "區段",
+    "help": "說明",
+    "cache": "快取",
+    "compatibility": "相容性",
+    "widget": {
+      "title": "工作列小工具",
+      "body": "點選 Dux 工作列中的 NectarLink 即可開啟此面板。左側圖示可切換區段。"
+    },
+    "home": {
+      "title": "首頁：快速動作",
+      "body": "左欄有手機、捷徑與控制項。右側會一併顯示通知與最近的活動。"
+    },
+    "settings": {
+      "title": "個人化設定",
+      "body": "左下角的齒輪可開啟外掛程式設定：電量、裝置名稱、離線時是否顯示，以及首頁區段。"
+    },
+    "device": {
+      "title": "選擇手機",
+      "body": "請在首頁選取線上裝置。在 API 等級 2 上，檔案與剪貼簿文字會傳送至該裝置。在舊版 Desktop 上，快速分享需要僅配對一部裝置。"
+    },
+    "messages": {
+      "title": "簡訊與通知",
+      "body": "在左側選擇對話或撰寫簡訊。「傳送」會作用於目前的對話或收件者號碼。草稿會保留到你清除或重新載入外掛程式為止。"
+    },
+    "calls": {
+      "title": "通話記錄與撥號",
+      "body": "選取最近的通話即可將號碼複製到欄位，或使用任一鍵盤輸入號碼。只有「撥打」按鈕會撥號。"
+    },
+    "photos": {
+      "title": "相片與應用程式",
+      "body": "選擇相簿、開啟縮圖並下載原始檔案。點選即可啟動應用程式；可在外掛程式設定中選擇格狀版面。"
+    },
+    "deck": {
+      "title": "Deck 與頁面",
+      "body": "在 Deck 中點選即可執行已設定的磚塊。其他區段可使用箭頭翻頁；頂端的「重新整理」會重新讀取目前的檢視。"
+    },
+    "connection": {
+      "title": "沒有連線或動作已停用",
+      "body": "請啟動 NectarLink 並啟用其本機 API。檢查網路、Android 權限與裝置功能開關，然後重新整理。"
+    },
+    "history": {
+      "title": "缺少聊天記錄",
+      "body": "聊天顯示的是已儲存的通知，而非完整的通訊軟體封存。回覆需要有效的通知；簡訊需要另外的手機權限。"
+    },
+    "unconfirmed": {
+      "title": "動作未確認",
+      "body": "請先檢查手機／電腦：要求可能已送達。外掛程式絕不會自動重新傳送，也不會清除未確認的草稿。畫面與視訊鏡頭需要 Android 權限。"
+    },
+    "preview": {
+      "title": "缺少相片縮圖",
+      "body": "相片可能在沒有縮圖的情況下顯示。若需要檔案，請開啟其磚塊並使用「下載原始檔案」。"
+    },
+    "navigation": {
+      "title": "返回區段",
+      "body": "搜尋、頁面、對話與相簿會依手機分別記住。只要快取項目仍存在，已儲存的內容就會立即顯示。"
+    },
+    "refresh": {
+      "title": "重新整理時不會出現空白畫面",
+      "body": "重新整理圖示代表正在背景讀取；時鐘圖示代表已儲存的資料。重新整理失敗時仍會保留顯示。連線時，右側按鈕可強制重新讀取。"
+    },
+    "reload": {
+      "title": "資料何時會重新載入",
+      "body": "有容量上限的快取只存在於記憶體中。重新啟動、變更授權或項目遭移出時，都需要重新讀取。動作絕不會重新執行。"
+    },
+    "search": {
+      "title": "搜尋應用程式",
+      "body": "按 Enter 或「搜尋」以套用查詢。新的搜尋會從第一頁開始；清除查詢後再次搜尋即可查看所有應用程式。"
+    },
+    "api": {
+      "title": "本機 API 等級 2",
+      "body": "完整的手機控制功能需要具備本機 API 等級 2 的官方 NectarLink 桌面版本。舊版仍會顯示基本裝置資訊。"
+    },
+    "niri": {
+      "title": "Niri：Nectar Island",
+      "body": "在 Niri 上，NectarLink 會隱藏空白的 Island，以免攔截點選。官方的 Niri 與 Dux 指南說明了如何將其固定在同一位置。"
+    },
+    "checks": {
+      "title": "從哪裡開始",
+      "body": "請確認應用程式正在執行、API 已啟用、手機已連線且權限已授予。必要時請設定執行檔的絕對路徑。請妥善保管你的設定檔與權杖。"
+    },
+    "theme": {
+      "title": "主題與色彩",
+      "body": "面板會跟隨 Dux 的淺色與深色主題。請在 Dux 中變更使用中的調色盤；外掛程式沒有獨立的色彩設定。"
+    }
+  }
+}
